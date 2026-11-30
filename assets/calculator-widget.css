@@ -138,6 +138,24 @@
   color: var(--ink);
   width: 5.5rem;
 }
+
+/* Two-column layout: diagram + region editor on the left, the live
+   marked-regions table + totals + warnings + citations on the right.
+   min-width:0 on the columns is load-bearing — a flex child's default
+   min-width:auto lets its content's intrinsic width (an un-wrapped long
+   citation URL, say) force the column wider than its container, even
+   with overflow-wrap set on .calc-note/.calc-source below. */
+.calc-burn-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.2rem;
+  align-items: flex-start;
+}
+.calc-burn-col { flex: 1 1 240px; min-width: 0; }
+@media (max-width: 560px) {
+  .calc-burn-layout { flex-direction: column; }
+}
+
 .calc-burn-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
 .calc-burn-tabs button {
   all: unset;
@@ -211,6 +229,8 @@
 }
 .calc-burn-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
 .calc-burn-opt--reset { margin-top: 0.5rem; }
+.calc-burn-opt--primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.calc-burn-opt--primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
 table.calc-burn-marked {
   width: 100%;
@@ -224,6 +244,16 @@ table.calc-burn-marked th, table.calc-burn-marked td {
   border-bottom: 1px solid var(--rule-strong);
   padding: 0.2rem 0.3rem;
   text-align: left;
+}
+.calc-burn-override-input {
+  width: 3.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  padding: 0.15rem 0.3rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .calc-burn-totals {

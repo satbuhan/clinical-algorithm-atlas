@@ -405,9 +405,11 @@
 
   /* ---- burn-fluid-tbsa: Parkland / ABA body-region picker ----
      Ported from calculator-widget.js's copy of the same calc.type (see
-     that file's own comment for the design rationale) — duplicated here
-     rather than shared, same as renderAdditiveScoreCalculator above,
-     since this hub is independently deployed from every tool repo. */
+     that file's own comment for the design rationale, including the
+     explicit-save workflow, two-column layout and editable override)
+     — duplicated here rather than shared, same as
+     renderAdditiveScoreCalculator above, since this hub is
+     independently deployed from every tool repo. */
   const BURN_SVGNS = "http://www.w3.org/2000/svg";
 
   const BURN_PROPORTIONS = {
@@ -437,11 +439,22 @@
 
   const burnAgeBandToTemplate = (ageBandId) => (ageBandId === "adult" ? "adult" : "pediatric");
 
-  // One original, schematic (block-figure) body outline per age template,
-  // built from scratch for this calculator — not traced from any printed
-  // Lund-Browder chart or reference image. Front and back views reuse the
-  // same outline; only the trunk accessory (genitalia vs. buttocks) and
-  // which regionId the trunk itself maps to differ between the two.
+  // A rounded-rect attribute helper: rx/ry are capped to a fraction of the
+  // smaller side so a narrow segment (a forearm) doesn't turn into a
+  // stadium/pill shape. Used throughout burnBuildShapes below to soften
+  // the figure's corners.
+  function burnRoundedRectAttrs(x, y, w, h, roundFrac) {
+    const r = Math.min(w, h) * (roundFrac == null ? 0.32 : roundFrac);
+    return { x, y, width: w, height: h, rx: r, ry: r };
+  }
+
+  // One original, schematic body outline per age template, built from
+  // scratch for this calculator — not traced from any printed
+  // Lund-Browder chart or reference image. Rounded-rect limbs and a
+  // curved (quadratic-Bezier) trunk outline keep the figure from reading
+  // as sharp-cornered blocks. Front and back views reuse the same
+  // outline; only the trunk accessory (genitalia vs. buttocks) and which
+  // regionId the trunk itself maps to differ between the two.
   function burnBuildShapes(p, view) {
     const cx = 100;
     const shapes = [];
@@ -449,33 +462,40 @@
     shapes.push({ regionId: "head", side: null, tag: "ellipse",
       attrs: { cx, cy: p.headCy, rx: p.headR, ry: p.headR * 1.05 } });
     shapes.push({ regionId: "neck", side: null, tag: "rect",
-      attrs: { x: cx - p.neckHalfW, y: p.neckTop, width: p.neckHalfW * 2, height: p.neckBot - p.neckTop } });
+      attrs: burnRoundedRectAttrs(cx - p.neckHalfW, p.neckTop, p.neckHalfW * 2, p.neckBot - p.neckTop, 0.4) });
 
+    // Trunk: rounded shoulders with a gentle inward taper to the waist,
+    // drawn with quadratic-Bezier corners instead of sharp miters.
+    const shoulderCurve = (p.waistY - p.shoulderY) * 0.18;
     const trunkPath = [
-      "M", cx - p.trunkHalfWTop, p.shoulderY,
-      "L", cx + p.trunkHalfWTop, p.shoulderY,
-      "L", cx + p.trunkHalfWBot, p.waistY,
-      "L", cx - p.trunkHalfWBot, p.waistY,
+      "M", cx - p.trunkHalfWTop, p.shoulderY + shoulderCurve,
+      "Q", cx - p.trunkHalfWTop, p.shoulderY, cx - p.trunkHalfWTop * 0.6, p.shoulderY,
+      "L", cx + p.trunkHalfWTop * 0.6, p.shoulderY,
+      "Q", cx + p.trunkHalfWTop, p.shoulderY, cx + p.trunkHalfWTop, p.shoulderY + shoulderCurve,
+      "L", cx + p.trunkHalfWBot, p.waistY - shoulderCurve * 0.5,
+      "Q", cx + p.trunkHalfWBot, p.waistY, cx + p.trunkHalfWBot * 0.85, p.waistY,
+      "L", cx - p.trunkHalfWBot * 0.85, p.waistY,
+      "Q", cx - p.trunkHalfWBot, p.waistY, cx - p.trunkHalfWBot, p.waistY - shoulderCurve * 0.5,
       "Z"
     ].join(" ");
     shapes.push({ regionId: view === "front" ? "trunk-ant" : "trunk-post", side: null, tag: "path", attrs: { d: trunkPath } });
 
     if (view === "front") {
       shapes.push({ regionId: "genitalia", side: null, tag: "rect",
-        attrs: { x: cx - 6, y: p.hipAccessoryY0, width: 12, height: p.hipAccessoryY1 - p.hipAccessoryY0 } });
+        attrs: burnRoundedRectAttrs(cx - 6, p.hipAccessoryY0, 12, p.hipAccessoryY1 - p.hipAccessoryY0, 0.3) });
     } else {
       shapes.push({ regionId: "buttock", side: "L", tag: "rect",
-        attrs: { x: cx - p.trunkHalfWBot, y: p.hipAccessoryY0, width: p.trunkHalfWBot - 2, height: p.hipAccessoryY1 - p.hipAccessoryY0 } });
+        attrs: burnRoundedRectAttrs(cx - p.trunkHalfWBot, p.hipAccessoryY0, p.trunkHalfWBot - 2, p.hipAccessoryY1 - p.hipAccessoryY0, 0.3) });
       shapes.push({ regionId: "buttock", side: "R", tag: "rect",
-        attrs: { x: cx + 2, y: p.hipAccessoryY0, width: p.trunkHalfWBot - 2, height: p.hipAccessoryY1 - p.hipAccessoryY0 } });
+        attrs: burnRoundedRectAttrs(cx + 2, p.hipAccessoryY0, p.trunkHalfWBot - 2, p.hipAccessoryY1 - p.hipAccessoryY0, 0.3) });
     }
 
     [["L", -1], ["R", 1]].forEach(([side, dir]) => {
       const armCx = cx + dir * (p.trunkHalfWTop + p.armGap + p.upperArmHalfW);
       shapes.push({ regionId: "upper-arm", side, tag: "rect",
-        attrs: { x: armCx - p.upperArmHalfW, y: p.shoulderY, width: p.upperArmHalfW * 2, height: p.upperArmBot - p.shoulderY } });
+        attrs: burnRoundedRectAttrs(armCx - p.upperArmHalfW, p.shoulderY, p.upperArmHalfW * 2, p.upperArmBot - p.shoulderY, 0.35) });
       shapes.push({ regionId: "forearm", side, tag: "rect",
-        attrs: { x: armCx - p.forearmHalfW, y: p.upperArmBot, width: p.forearmHalfW * 2, height: p.forearmBot - p.upperArmBot } });
+        attrs: burnRoundedRectAttrs(armCx - p.forearmHalfW, p.upperArmBot, p.forearmHalfW * 2, p.forearmBot - p.upperArmBot, 0.35) });
       shapes.push({ regionId: "hand", side, tag: "ellipse",
         attrs: { cx: armCx, cy: (p.forearmBot + p.handBot) / 2, rx: p.handHalfW, ry: (p.handBot - p.forearmBot) / 2 } });
     });
@@ -483,14 +503,14 @@
     [["L", -1], ["R", 1]].forEach(([side, dir]) => {
       const legInnerX = cx + dir * 3;
       const legCx = cx + dir * (3 + p.thighHalfW);
-      shapes.push({ regionId: "thigh", side, tag: "rect",
-        attrs: dir < 0
-          ? { x: legCx - p.thighHalfW, y: p.waistY, width: p.thighHalfW * 2 - 3, height: p.thighBot - p.waistY }
-          : { x: legInnerX, y: p.waistY, width: p.thighHalfW * 2 - 3, height: p.thighBot - p.waistY } });
-      shapes.push({ regionId: "lower-leg", side, tag: "rect",
-        attrs: dir < 0
-          ? { x: legCx - p.lowerLegHalfW, y: p.thighBot, width: p.lowerLegHalfW * 2, height: p.lowerLegBot - p.thighBot }
-          : { x: legInnerX + (p.thighHalfW - p.lowerLegHalfW), y: p.thighBot, width: p.lowerLegHalfW * 2, height: p.lowerLegBot - p.thighBot } });
+      const thighAttrs = dir < 0
+        ? burnRoundedRectAttrs(legCx - p.thighHalfW, p.waistY, p.thighHalfW * 2 - 3, p.thighBot - p.waistY, 0.28)
+        : burnRoundedRectAttrs(legInnerX, p.waistY, p.thighHalfW * 2 - 3, p.thighBot - p.waistY, 0.28);
+      shapes.push({ regionId: "thigh", side, tag: "rect", attrs: thighAttrs });
+      const lowerLegAttrs = dir < 0
+        ? burnRoundedRectAttrs(legCx - p.lowerLegHalfW, p.thighBot, p.lowerLegHalfW * 2, p.lowerLegBot - p.thighBot, 0.3)
+        : burnRoundedRectAttrs(legInnerX + (p.thighHalfW - p.lowerLegHalfW), p.thighBot, p.lowerLegHalfW * 2, p.lowerLegBot - p.thighBot, 0.3);
+      shapes.push({ regionId: "lower-leg", side, tag: "rect", attrs: lowerLegAttrs });
       shapes.push({ regionId: "foot", side, tag: "ellipse",
         attrs: { cx: legCx, cy: (p.lowerLegBot + p.footBot) / 2, rx: p.footHalfW, ry: (p.footBot - p.lowerLegBot) / 2 } });
     });
@@ -515,6 +535,12 @@
   };
   const burnIsCompleteMark = (m) => !!(m && m.degree && m.fraction);
   const burnDegreeDef = (calc, degreeId) => calc.degreeOptions.find((d) => d.id === degreeId);
+  // The chart-derived contribution %, before any manual override.
+  const burnAutoContribPct = (calc, m, ageBandId) => burnRegionViewMaxPct(calc, m.regionId, ageBandId) * (m.fraction / 100);
+  // What actually feeds the TBSA/fluid totals: the clinician's manual
+  // override when one has been entered, otherwise the auto-computed value.
+  const burnEffectiveContribPct = (calc, m, ageBandId) =>
+    (m.overridePct != null) ? m.overridePct : burnAutoContribPct(calc, m, ageBandId);
 
   function burnSourceEl(src, prefixText) {
     const p = document.createElement("p");
@@ -532,7 +558,8 @@
       ageBand: calc.defaultAgeBand || calc.ageBands[0].id,
       view: "front",
       weightKg: null,
-      marks: {},
+      marks: {},       // key -> committed { degree, fraction, regionId, side, view, overridePct }
+      draft: null,     // in-progress, not-yet-saved selection for state.editingKey
       editingKey: null
     };
 
@@ -568,7 +595,23 @@
     });
     weightLabel.appendChild(weightInput);
     controlsRow.appendChild(weightLabel);
-    box.appendChild(controlsRow);
+
+    // Two-column layout: diagram + region editor on the left, the live
+    // marked-regions table, running totals, warnings and citations on the
+    // right. Stacks to a single column on narrow (mobile) viewports via
+    // style.css's media query. min-width:0 on both columns is
+    // load-bearing — without it a flex child's default min-width:auto lets
+    // an un-wrapped long citation URL force the column wider than its
+    // container even though overflow-wrap is also set on .calc-note/
+    // .calc-source.
+    const layout = document.createElement("div");
+    layout.className = "calc-burn-layout";
+    const colLeft = document.createElement("div");
+    colLeft.className = "calc-burn-col calc-burn-col--left";
+    const colRight = document.createElement("div");
+    colRight.className = "calc-burn-col calc-burn-col--right";
+
+    colLeft.appendChild(controlsRow);
 
     const tabs = document.createElement("div");
     tabs.className = "calc-burn-tabs";
@@ -578,18 +621,18 @@
       state.view = v;
       frontBtn.classList.toggle("active", v === "front");
       backBtn.classList.toggle("active", v === "back");
-      state.editingKey = null;
+      state.editingKey = null; state.draft = null;
       redraw();
     }
     frontBtn.addEventListener("click", () => setView("front"));
     backBtn.addEventListener("click", () => setView("back"));
     frontBtn.classList.add("active");
     tabs.appendChild(frontBtn); tabs.appendChild(backBtn);
-    box.appendChild(tabs);
+    colLeft.appendChild(tabs);
 
     const diagramWrap = document.createElement("div");
     diagramWrap.className = "calc-burn-diagram";
-    box.appendChild(diagramWrap);
+    colLeft.appendChild(diagramWrap);
 
     const legend = document.createElement("div");
     legend.className = "calc-burn-legend";
@@ -599,51 +642,60 @@
       item.textContent = d.label;
       legend.appendChild(item);
     });
-    box.appendChild(legend);
+    colLeft.appendChild(legend);
 
     const editor = document.createElement("div");
     editor.className = "calc-burn-editor";
-    box.appendChild(editor);
+    colLeft.appendChild(editor);
 
     const markedTableWrap = document.createElement("div");
-    box.appendChild(markedTableWrap);
+    colRight.appendChild(markedTableWrap);
 
     const totalsEl = document.createElement("div");
     totalsEl.className = "calc-burn-totals";
-    box.appendChild(totalsEl);
+    colRight.appendChild(totalsEl);
 
     const ageTenNoteEl = document.createElement("p");
     ageTenNoteEl.className = "calc-note";
-    box.appendChild(ageTenNoteEl);
+    colRight.appendChild(ageTenNoteEl);
 
     const flagEl = document.createElement("p");
     flagEl.className = "calc-flag";
     flagEl.textContent = "⚠ " + calc.comorbidityWarning;
-    box.appendChild(flagEl);
+    colRight.appendChild(flagEl);
 
     const tbsaNote = document.createElement("p");
     tbsaNote.className = "calc-note";
     tbsaNote.textContent = calc.tbsaExclusionNote;
-    box.appendChild(tbsaNote);
+    colRight.appendChild(tbsaNote);
 
-    box.appendChild(burnSourceEl(calc.tbsaSource, "TBSA chart:"));
+    colRight.appendChild(burnSourceEl(calc.tbsaSource, "TBSA chart:"));
     calc.formulas.forEach((f) => {
-      box.appendChild(burnSourceEl(f.source, f.label + ":"));
-      if (f.secondarySource) box.appendChild(burnSourceEl(f.secondarySource, "Plain-language summary:"));
+      colRight.appendChild(burnSourceEl(f.source, f.label + ":"));
+      if (f.secondarySource) colRight.appendChild(burnSourceEl(f.secondarySource, "Plain-language summary:"));
     });
 
     const resetBtn = document.createElement("button");
     resetBtn.type = "button";
     resetBtn.className = "calc-burn-opt calc-burn-opt--reset";
     resetBtn.textContent = "Reset all";
-    resetBtn.addEventListener("click", () => { state.marks = {}; state.editingKey = null; redraw(); });
-    box.appendChild(resetBtn);
+    resetBtn.addEventListener("click", () => { state.marks = {}; state.editingKey = null; state.draft = null; redraw(); });
+    colRight.appendChild(resetBtn);
+
+    layout.appendChild(colLeft);
+    layout.appendChild(colRight);
+    box.appendChild(layout);
 
     mountEl.innerHTML = "";
     mountEl.appendChild(box);
 
     function openEditorFor(shape) {
-      state.editingKey = shape.regionId + ":" + (shape.side || "mid") + ":" + state.view;
+      const key = shape.regionId + ":" + (shape.side || "mid") + ":" + state.view;
+      state.editingKey = key;
+      const existing = state.marks[key];
+      state.draft = existing
+        ? { degree: existing.degree, fraction: existing.fraction }
+        : { degree: null, fraction: null };
       redraw();
     }
 
@@ -675,9 +727,13 @@
       diagramWrap.appendChild(svg);
     }
 
-    function commitMark(regionId, side, view, mark) {
+    function saveDraft(regionId, side, view) {
+      if (!state.draft || !state.draft.degree || !state.draft.fraction) return;
       const key = regionId + ":" + (side || "mid") + ":" + view;
-      state.marks[key] = { degree: mark.degree, fraction: mark.fraction, regionId, side, view };
+      state.marks[key] = {
+        degree: state.draft.degree, fraction: state.draft.fraction,
+        regionId, side, view, overridePct: null
+      };
       redraw();
     }
 
@@ -698,15 +754,15 @@
       heading.appendChild(document.createTextNode(label));
       editor.appendChild(heading);
 
-      const mark = state.marks[state.editingKey] || { degree: null, fraction: null };
+      const draft = state.draft || { degree: null, fraction: null };
 
       const degRow = document.createElement("div");
       degRow.className = "calc-burn-editor__row";
       calc.degreeOptions.forEach((d) => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "calc-burn-opt" + (mark.degree === d.id ? " selected" : "");
+        b.type = "button"; b.className = "calc-burn-opt" + (draft.degree === d.id ? " selected" : "");
         b.textContent = d.label;
-        b.addEventListener("click", () => { mark.degree = d.id; commitMark(regionId, side, view, mark); });
+        b.addEventListener("click", () => { draft.degree = d.id; redraw(); });
         degRow.appendChild(b);
       });
       editor.appendChild(degRow);
@@ -715,43 +771,75 @@
       fracRow.className = "calc-burn-editor__row";
       calc.fractionOptions.forEach((f) => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "calc-burn-opt" + (mark.fraction === f ? " selected" : "");
+        b.type = "button"; b.className = "calc-burn-opt" + (draft.fraction === f ? " selected" : "");
         b.textContent = f + "%";
-        b.addEventListener("click", () => { mark.fraction = f; commitMark(regionId, side, view, mark); });
+        b.addEventListener("click", () => { draft.fraction = f; redraw(); });
         fracRow.appendChild(b);
       });
       editor.appendChild(fracRow);
+
+      const actionRow = document.createElement("div");
+      actionRow.className = "calc-burn-editor__row";
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "calc-burn-opt calc-burn-opt--primary";
+      saveBtn.textContent = state.marks[state.editingKey] ? "Update" : "Save";
+      saveBtn.disabled = !(draft.degree && draft.fraction);
+      saveBtn.addEventListener("click", () => saveDraft(regionId, side, view));
+      actionRow.appendChild(saveBtn);
 
       if (state.marks[state.editingKey]) {
         const clearBtn = document.createElement("button");
         clearBtn.type = "button"; clearBtn.className = "calc-burn-opt calc-burn-opt--reset";
         clearBtn.textContent = "Clear this region";
-        clearBtn.addEventListener("click", () => { delete state.marks[state.editingKey]; redraw(); });
-        editor.appendChild(clearBtn);
+        clearBtn.addEventListener("click", () => {
+          delete state.marks[state.editingKey];
+          state.draft = { degree: null, fraction: null };
+          redraw();
+        });
+        actionRow.appendChild(clearBtn);
       }
+      editor.appendChild(actionRow);
     }
 
     function drawMarkedTable() {
       markedTableWrap.innerHTML = "";
       const keys = Object.keys(state.marks).filter((k) => burnIsCompleteMark(state.marks[k]));
-      if (!keys.length) return;
+      if (!keys.length) {
+        const empty = document.createElement("p");
+        empty.className = "calc-note";
+        empty.textContent = "No regions saved yet.";
+        markedTableWrap.appendChild(empty);
+        return;
+      }
       const table = document.createElement("table");
       table.className = "calc-burn-marked";
       const thead = document.createElement("tr");
-      ["Region", "View", "Degree", "Extent", "Contributes"].forEach((h) => {
+      ["Region", "View", "Degree", "Extent", "Contributes %"].forEach((h) => {
         const th = document.createElement("th"); th.textContent = h; thead.appendChild(th);
       });
       table.appendChild(thead);
       keys.forEach((key) => {
         const m = state.marks[key];
-        const viewMax = burnRegionViewMaxPct(calc, m.regionId, state.ageBand);
-        const contrib = viewMax * (m.fraction / 100);
         const tr = document.createElement("tr");
         const label = burnRegionLabel(calc, m.regionId) + (m.side ? " (" + m.side + ")" : "");
         const degLabel = burnDegreeDef(calc, m.degree).label;
-        [label, m.view, degLabel, m.fraction + "%", contrib.toFixed(1) + "%"].forEach((val) => {
+        [label, m.view, degLabel, m.fraction + "%"].forEach((val) => {
           const td = document.createElement("td"); td.textContent = val; tr.appendChild(td);
         });
+        const overrideTd = document.createElement("td");
+        const overrideInput = document.createElement("input");
+        overrideInput.type = "number"; overrideInput.min = "0"; overrideInput.max = "100"; overrideInput.step = "0.1";
+        overrideInput.className = "calc-burn-override-input";
+        overrideInput.value = burnEffectiveContribPct(calc, m, state.ageBand).toFixed(1);
+        overrideInput.title = "Auto-computed from extent; type to override manually";
+        overrideInput.addEventListener("input", () => {
+          const v = parseFloat(overrideInput.value);
+          m.overridePct = isFinite(v) ? v : null;
+          updateTotals();
+        });
+        overrideTd.appendChild(overrideInput);
+        tr.appendChild(overrideTd);
         table.appendChild(tr);
       });
       markedTableWrap.appendChild(table);
@@ -761,7 +849,7 @@
       let tbsaFluid = 0, tbsaFirstDegree = 0;
       Object.keys(state.marks).filter((k) => burnIsCompleteMark(state.marks[k])).forEach((key) => {
         const m = state.marks[key];
-        const contrib = burnRegionViewMaxPct(calc, m.regionId, state.ageBand) * (m.fraction / 100);
+        const contrib = burnEffectiveContribPct(calc, m, state.ageBand);
         if (burnDegreeDef(calc, m.degree).countsTowardFluid) tbsaFluid += contrib;
         else tbsaFirstDegree += contrib;
       });
@@ -788,7 +876,7 @@
           }
         });
       } else {
-        line("Enter weight and mark at least one 2nd/3rd-degree region to calculate fluid volumes.");
+        line("Enter weight and save at least one 2nd/3rd-degree region to calculate fluid volumes.");
       }
 
       ageTenNoteEl.style.display = state.ageBand === "10" ? "" : "none";

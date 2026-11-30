@@ -574,6 +574,22 @@ a { color: inherit; }
   color: var(--ink);
   width: 88px;
 }
+
+/* Two-column layout: diagram + region editor on the left, the live
+   marked-regions table + totals + warnings + citations on the right.
+   min-width:0 on the columns is load-bearing — a flex child's default
+   min-width:auto lets its content's intrinsic width (an un-wrapped long
+   citation URL, say) force the column wider than its container, even
+   with overflow-wrap set on .calc-note/.calc-source below. Mobile
+   stacking is handled by this file's existing 560px breakpoint. */
+.calc-burn-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+  align-items: flex-start;
+}
+.calc-burn-col { flex: 1 1 240px; min-width: 0; }
+
 .calc-burn-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
 .calc-burn-tabs button {
   all: unset;
@@ -639,6 +655,8 @@ a { color: inherit; }
 }
 .calc-burn-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
 .calc-burn-opt--reset { margin-top: 8px; }
+.calc-burn-opt--primary { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+.calc-burn-opt--primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
 table.calc-burn-marked {
   width: 100%;
@@ -651,6 +669,16 @@ table.calc-burn-marked th, table.calc-burn-marked td {
   border-bottom: 1px solid var(--rule-strong);
   padding: 3px 5px;
   text-align: left;
+}
+.calc-burn-override-input {
+  width: 58px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 2px 5px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .calc-burn-totals {
@@ -708,6 +736,7 @@ footer.site a:hover { text-decoration: underline; }
   .content-hits { padding: 0 18px 40px; }
   .calculators__inner { padding: 28px 18px; }
   .calc-card__head { flex-direction: column; align-items: flex-start; }
+  .calc-burn-layout { flex-direction: column; }
   .method__inner { padding: 28px 18px; }
   footer.site { padding: 20px 18px 44px; }
 }
