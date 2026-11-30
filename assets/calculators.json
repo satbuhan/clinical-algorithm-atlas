@@ -116,6 +116,94 @@
       },
       "lastVerified": "2026-11-21",
       "sourceReport": "calculator-sourcebook/calculators/bova_clinical_score.md"
+    },
+    "burn-fluid-resuscitation": {
+      "id": "burn-fluid-resuscitation",
+      "title": "Burn fluid resuscitation (Parkland / ABA 2024)",
+      "type": "burn-fluid-tbsa",
+      "aliases": [
+        "Parkland formula",
+        "Parkland formula calculator",
+        "Baxter formula",
+        "burn fluid resuscitation",
+        "burn fluid resuscitation calculator",
+        "Lund-Browder chart",
+        "Lund-Browder",
+        "TBSA calculator",
+        "ABA burn guideline",
+        "burn resuscitation calculator"
+      ],
+      "ageBands": [
+        { "id": "0", "label": "0–1 yr (infant)" },
+        { "id": "1", "label": "1–4 yr" },
+        { "id": "5", "label": "5–9 yr" },
+        { "id": "10", "label": "10–14 yr" },
+        { "id": "15", "label": "15 yr (adolescent)" },
+        { "id": "adult", "label": "Adult" }
+      ],
+      "defaultAgeBand": "adult",
+      "regions": [
+        { "id": "head", "label": "Head", "paired": false, "views": ["front", "back"], "splitAcrossViews": true, "pctByAge": { "0": 19, "1": 17, "5": 13, "10": 11, "15": 9, "adult": 7 } },
+        { "id": "neck", "label": "Neck", "paired": false, "views": ["front", "back"], "splitAcrossViews": true, "pct": 2 },
+        { "id": "trunk-ant", "label": "Anterior trunk", "paired": false, "views": ["front"], "splitAcrossViews": false, "pct": 13 },
+        { "id": "trunk-post", "label": "Posterior trunk", "paired": false, "views": ["back"], "splitAcrossViews": false, "pct": 13 },
+        { "id": "buttock", "label": "Buttock", "paired": true, "views": ["back"], "splitAcrossViews": false, "pct": 2.5 },
+        { "id": "genitalia", "label": "Genitalia", "paired": false, "views": ["front"], "splitAcrossViews": false, "pct": 1 },
+        { "id": "upper-arm", "label": "Upper arm", "paired": true, "views": ["front", "back"], "splitAcrossViews": true, "pct": 4 },
+        { "id": "forearm", "label": "Forearm", "paired": true, "views": ["front", "back"], "splitAcrossViews": true, "pct": 3 },
+        { "id": "hand", "label": "Hand", "paired": true, "views": ["front", "back"], "splitAcrossViews": true, "pct": 2.5 },
+        { "id": "thigh", "label": "Thigh", "paired": true, "views": ["front", "back"], "splitAcrossViews": true, "pctByAge": { "0": 5.5, "1": 6.5, "5": 8, "10": 9, "15": 9, "adult": 9.5 } },
+        { "id": "lower-leg", "label": "Lower leg", "paired": true, "views": ["front", "back"], "splitAcrossViews": true, "pctByAge": { "0": 5, "1": 5, "5": 5.5, "10": 6, "15": 6.5, "adult": 7 } },
+        { "id": "foot", "label": "Foot", "paired": true, "views": ["front", "back"], "splitAcrossViews": true, "pct": 3.5 }
+      ],
+      "fractionOptions": [25, 50, 75, 100],
+      "degreeOptions": [
+        { "id": "1", "label": "1st degree (superficial)", "countsTowardFluid": false },
+        { "id": "2", "label": "2nd degree (partial-thickness)", "countsTowardFluid": true },
+        { "id": "3", "label": "3rd degree (full-thickness)", "countsTowardFluid": true }
+      ],
+      "tbsaSource": {
+        "text": "Lund CC, Browder NC. The estimation of areas of burns. Surg Gynecol Obstet. 1944;79:352-358.",
+        "url": null
+      },
+      "ageTenNote": "The age-10 column sums to 101%, not 100% — a long-standing rounding artifact of the original 1944 Lund-Browder chart, reproduced here unchanged rather than silently corrected.",
+      "formulas": [
+        {
+          "id": "parkland",
+          "label": "Classic Parkland (Baxter) formula",
+          "mlPerKgPerPctTbsa": 4,
+          "fluidText": "Ringer's lactate",
+          "periodHours": 24,
+          "firstPeriodHours": 8,
+          "firstPeriodFraction": 0.5,
+          "note": "Half of the calculated 24-hour volume is given in the first 8 hours from the time of injury (not from the time resuscitation starts) — the remaining half over the following 16 hours.",
+          "source": {
+            "text": "Baxter CR, Shires T. Physiological response to crystalloid resuscitation of severe burns. Ann N Y Acad Sci. 1968;150(3):874-894.",
+            "url": "https://doi.org/10.1111/j.1749-6632.1968.tb14738.x"
+          }
+        },
+        {
+          "id": "aba2024",
+          "label": "ABA 2024 guideline (reduced-volume, urine-output-titrated)",
+          "mlPerKgPerPctTbsa": 2,
+          "fluidText": "crystalloid (e.g. Ringer's lactate)",
+          "periodHours": 24,
+          "titrateToUrineOutput": "0.5 mL/kg/h (adult target; paediatric targets differ — use local/paediatric protocol)",
+          "note": "Starting estimate only — the guideline calls for titrating the infusion rate up or down to reach the target urine output rather than infusing a fixed pre-calculated volume. Consider human albumin in the first 24 hours, especially for larger burns (≥20% TBSA). Invasive/semi-invasive haemodynamic monitoring and routine fresh frozen plasma are not recommended by this guideline.",
+          "source": {
+            "text": "Cartotto R, Johnson LS, Savetamal A, Greenhalgh D, Kubasiak JC, Pham TN, Rizzo JA, Sen S, Main E. American Burn Association Clinical Practice Guidelines on Burn Shock Resuscitation. J Burn Care Res. 2024;45(3):565-589.",
+            "url": "https://doi.org/10.1093/jbcr/irad125"
+          },
+          "secondarySource": {
+            "text": "Nelson M. Resuscitation of Patients With Burns: Guidelines From the American Burn Association (plain-language summary). Am Fam Physician. 2025;112(2):219-220.",
+            "url": "https://www.aafp.org/pubs/afp/issues/2025/0800/practice-guidelines-resuscitation-patients-burns.html"
+          }
+        }
+      ],
+      "comorbidityWarning": "In patients with chronic kidney disease, coronary artery disease, or congestive heart failure, both formulas are starting estimates only — resuscitation must be titrated against urine output and haemodynamic status, with a low threshold for more invasive monitoring and specialist input, to avoid precipitating fluid overload.",
+      "tbsaExclusionNote": "Only 2nd- and 3rd-degree (partial- and full-thickness) burned area counts toward the fluid calculation. 1st-degree/superficial burns are tracked separately below and excluded, per both formulas' original derivations.",
+      "lastVerified": "2026-11-30",
+      "sourceReport": "calculator-sourcebook/calculators/burn_fluid_resuscitation.md"
     }
   }
 }

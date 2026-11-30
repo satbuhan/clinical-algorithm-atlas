@@ -540,12 +540,125 @@ a { color: inherit; }
   font-size: 13px;
   line-height: 1.5;
   color: var(--ink-soft);
+  overflow-wrap: anywhere;
 }
 .calc-source a { color: var(--accent-soft); }
 .calc-flag {
   margin: 8px 0 0;
   font-size: 12.5px;
   color: var(--warn);
+}
+
+/* ---- burn-fluid-tbsa calculator (Parkland / ABA) — hub's own copy ----
+   Mirrors calculator-widget.css's rules for the same calc.type (see that
+   file's own comment for the design rationale), re-expressed with this
+   page's own tokens (--warn not --alarm, --radius-card not --radius-box,
+   --paper-raised for the box fill) the same way .calc-box/.calc-trigger
+   above already duplicate calculator-widget.css's versions. */
+.calc-burn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.calc-burn-controls select, .calc-burn-controls input[type="number"] {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 3px 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  width: 88px;
+}
+.calc-burn-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.calc-burn-tabs button {
+  all: unset;
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border: 1px solid var(--accent-soft);
+  border-radius: var(--radius-chip);
+  color: var(--ink);
+}
+.calc-burn-tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.calc-burn-diagram { display: flex; justify-content: center; margin: 6px 0; }
+.calc-burn-svg { width: 100%; max-width: 220px; height: auto; display: block; touch-action: manipulation; }
+.calc-burn-region { fill: var(--paper); stroke: var(--ink); stroke-width: 1; cursor: pointer; }
+.calc-burn-region:hover { fill: var(--accent-wash); }
+.calc-burn-region.has-value.deg1 { fill: var(--accent-soft); }
+.calc-burn-region.has-value.deg2 { fill: var(--accent); }
+.calc-burn-region.has-value.deg3 { fill: var(--warn); }
+.calc-burn-region.editing { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 3 2; }
+
+.calc-burn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 12px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.calc-burn-legend-item { display: flex; align-items: center; gap: 5px; }
+.calc-burn-legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+.calc-burn-legend-item.deg1::before { background: var(--accent-soft); }
+.calc-burn-legend-item.deg2::before { background: var(--accent); }
+.calc-burn-legend-item.deg3::before { background: var(--warn); }
+
+.calc-burn-editor {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-card);
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.calc-burn-editor__row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.calc-burn-opt {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  padding: 3px 9px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.calc-burn-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+.calc-burn-opt--reset { margin-top: 8px; }
+
+table.calc-burn-marked {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+table.calc-burn-marked th, table.calc-burn-marked td {
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 3px 5px;
+  text-align: left;
+}
+
+.calc-burn-totals {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 8px 0;
 }
 
 /* ---------- Methodology strip ---------- */

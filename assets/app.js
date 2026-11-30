@@ -307,6 +307,8 @@
     mountEl.hidden = false;
     if (calc.type === "additive-score") {
       renderAdditiveScoreCalculator(mountEl, calc);
+    } else if (calc.type === "burn-fluid-tbsa") {
+      renderBurnFluidCalculator(mountEl, calc);
     } else {
       mountEl.textContent = "This calculator type isn't supported here yet.";
     }
@@ -399,6 +401,408 @@
 
     mountEl.innerHTML = "";
     mountEl.appendChild(box);
+  }
+
+  /* ---- burn-fluid-tbsa: Parkland / ABA body-region picker ----
+     Ported from calculator-widget.js's copy of the same calc.type (see
+     that file's own comment for the design rationale) — duplicated here
+     rather than shared, same as renderAdditiveScoreCalculator above,
+     since this hub is independently deployed from every tool repo. */
+  const BURN_SVGNS = "http://www.w3.org/2000/svg";
+
+  const BURN_PROPORTIONS = {
+    pediatric: {
+      headCy: 42, headR: 40,
+      neckTop: 82, neckBot: 90, neckHalfW: 9,
+      shoulderY: 90, waistY: 166, trunkHalfWTop: 34, trunkHalfWBot: 31,
+      hipAccessoryY0: 146, hipAccessoryY1: 164,
+      armGap: 2, upperArmHalfW: 12, forearmHalfW: 10, handHalfW: 9,
+      upperArmBot: 148, forearmBot: 196, handBot: 218,
+      thighHalfW: 16, lowerLegHalfW: 12, footHalfW: 13,
+      thighBot: 232, lowerLegBot: 272, footBot: 288,
+      viewH: 300
+    },
+    adult: {
+      headCy: 38, headR: 24,
+      neckTop: 62, neckBot: 74, neckHalfW: 10,
+      shoulderY: 74, waistY: 192, trunkHalfWTop: 42, trunkHalfWBot: 34,
+      hipAccessoryY0: 172, hipAccessoryY1: 190,
+      armGap: 2, upperArmHalfW: 13, forearmHalfW: 11, handHalfW: 10,
+      upperArmBot: 170, forearmBot: 248, handBot: 280,
+      thighHalfW: 18, lowerLegHalfW: 13, footHalfW: 14,
+      thighBot: 292, lowerLegBot: 370, footBot: 388,
+      viewH: 400
+    }
+  };
+
+  const burnAgeBandToTemplate = (ageBandId) => (ageBandId === "adult" ? "adult" : "pediatric");
+
+  // One original, schematic (block-figure) body outline per age template,
+  // built from scratch for this calculator — not traced from any printed
+  // Lund-Browder chart or reference image. Front and back views reuse the
+  // same outline; only the trunk accessory (genitalia vs. buttocks) and
+  // which regionId the trunk itself maps to differ between the two.
+  function burnBuildShapes(p, view) {
+    const cx = 100;
+    const shapes = [];
+
+    shapes.push({ regionId: "head", side: null, tag: "ellipse",
+      attrs: { cx, cy: p.headCy, rx: p.headR, ry: p.headR * 1.05 } });
+    shapes.push({ regionId: "neck", side: null, tag: "rect",
+      attrs: { x: cx - p.neckHalfW, y: p.neckTop, width: p.neckHalfW * 2, height: p.neckBot - p.neckTop } });
+
+    const trunkPath = [
+      "M", cx - p.trunkHalfWTop, p.shoulderY,
+      "L", cx + p.trunkHalfWTop, p.shoulderY,
+      "L", cx + p.trunkHalfWBot, p.waistY,
+      "L", cx - p.trunkHalfWBot, p.waistY,
+      "Z"
+    ].join(" ");
+    shapes.push({ regionId: view === "front" ? "trunk-ant" : "trunk-post", side: null, tag: "path", attrs: { d: trunkPath } });
+
+    if (view === "front") {
+      shapes.push({ regionId: "genitalia", side: null, tag: "rect",
+        attrs: { x: cx - 6, y: p.hipAccessoryY0, width: 12, height: p.hipAccessoryY1 - p.hipAccessoryY0 } });
+    } else {
+      shapes.push({ regionId: "buttock", side: "L", tag: "rect",
+        attrs: { x: cx - p.trunkHalfWBot, y: p.hipAccessoryY0, width: p.trunkHalfWBot - 2, height: p.hipAccessoryY1 - p.hipAccessoryY0 } });
+      shapes.push({ regionId: "buttock", side: "R", tag: "rect",
+        attrs: { x: cx + 2, y: p.hipAccessoryY0, width: p.trunkHalfWBot - 2, height: p.hipAccessoryY1 - p.hipAccessoryY0 } });
+    }
+
+    [["L", -1], ["R", 1]].forEach(([side, dir]) => {
+      const armCx = cx + dir * (p.trunkHalfWTop + p.armGap + p.upperArmHalfW);
+      shapes.push({ regionId: "upper-arm", side, tag: "rect",
+        attrs: { x: armCx - p.upperArmHalfW, y: p.shoulderY, width: p.upperArmHalfW * 2, height: p.upperArmBot - p.shoulderY } });
+      shapes.push({ regionId: "forearm", side, tag: "rect",
+        attrs: { x: armCx - p.forearmHalfW, y: p.upperArmBot, width: p.forearmHalfW * 2, height: p.forearmBot - p.upperArmBot } });
+      shapes.push({ regionId: "hand", side, tag: "ellipse",
+        attrs: { cx: armCx, cy: (p.forearmBot + p.handBot) / 2, rx: p.handHalfW, ry: (p.handBot - p.forearmBot) / 2 } });
+    });
+
+    [["L", -1], ["R", 1]].forEach(([side, dir]) => {
+      const legInnerX = cx + dir * 3;
+      const legCx = cx + dir * (3 + p.thighHalfW);
+      shapes.push({ regionId: "thigh", side, tag: "rect",
+        attrs: dir < 0
+          ? { x: legCx - p.thighHalfW, y: p.waistY, width: p.thighHalfW * 2 - 3, height: p.thighBot - p.waistY }
+          : { x: legInnerX, y: p.waistY, width: p.thighHalfW * 2 - 3, height: p.thighBot - p.waistY } });
+      shapes.push({ regionId: "lower-leg", side, tag: "rect",
+        attrs: dir < 0
+          ? { x: legCx - p.lowerLegHalfW, y: p.thighBot, width: p.lowerLegHalfW * 2, height: p.lowerLegBot - p.thighBot }
+          : { x: legInnerX + (p.thighHalfW - p.lowerLegHalfW), y: p.thighBot, width: p.lowerLegHalfW * 2, height: p.lowerLegBot - p.thighBot } });
+      shapes.push({ regionId: "foot", side, tag: "ellipse",
+        attrs: { cx: legCx, cy: (p.lowerLegBot + p.footBot) / 2, rx: p.footHalfW, ry: (p.footBot - p.lowerLegBot) / 2 } });
+    });
+
+    return shapes;
+  }
+
+  const burnRegionDef = (calc, regionId) => calc.regions.find((r) => r.id === regionId) || null;
+  const burnRegionFullPct = (calc, regionId, ageBandId) => {
+    const def = burnRegionDef(calc, regionId);
+    if (!def) return 0;
+    return def.pctByAge ? def.pctByAge[ageBandId] : def.pct;
+  };
+  const burnRegionViewMaxPct = (calc, regionId, ageBandId) => {
+    const def = burnRegionDef(calc, regionId);
+    const full = burnRegionFullPct(calc, regionId, ageBandId);
+    return def.splitAcrossViews ? full / 2 : full;
+  };
+  const burnRegionLabel = (calc, regionId) => {
+    const def = burnRegionDef(calc, regionId);
+    return def ? def.label : regionId;
+  };
+  const burnIsCompleteMark = (m) => !!(m && m.degree && m.fraction);
+  const burnDegreeDef = (calc, degreeId) => calc.degreeOptions.find((d) => d.id === degreeId);
+
+  function burnSourceEl(src, prefixText) {
+    const p = document.createElement("p");
+    p.className = "calc-source";
+    p.innerHTML =
+      (prefixText ? prefixText + " " : "") + src.text +
+      (src.url
+        ? ' <a href="' + src.url + '" target="_blank" rel="noopener">' + src.url + "</a>"
+        : " (no stable online link)");
+    return p;
+  }
+
+  function renderBurnFluidCalculator(mountEl, calc) {
+    const state = {
+      ageBand: calc.defaultAgeBand || calc.ageBands[0].id,
+      view: "front",
+      weightKg: null,
+      marks: {},
+      editingKey: null
+    };
+
+    const box = document.createElement("div");
+    box.className = "calc-box";
+
+    const controlsRow = document.createElement("div");
+    controlsRow.className = "calc-burn-controls";
+
+    const ageLabel = document.createElement("label");
+    ageLabel.textContent = "Age band: ";
+    const ageSelect = document.createElement("select");
+    calc.ageBands.forEach((ab) => {
+      const opt = document.createElement("option");
+      opt.value = ab.id; opt.textContent = ab.label;
+      if (ab.id === state.ageBand) opt.selected = true;
+      ageSelect.appendChild(opt);
+    });
+    ageSelect.addEventListener("change", () => { state.ageBand = ageSelect.value; redraw(); });
+    ageLabel.appendChild(ageSelect);
+    controlsRow.appendChild(ageLabel);
+
+    const weightLabel = document.createElement("label");
+    weightLabel.textContent = "Weight (kg): ";
+    const weightInput = document.createElement("input");
+    weightInput.type = "number";
+    weightInput.min = "0";
+    weightInput.step = "0.1";
+    weightInput.addEventListener("input", () => {
+      const v = parseFloat(weightInput.value);
+      state.weightKg = (isFinite(v) && v > 0) ? v : null;
+      updateTotals();
+    });
+    weightLabel.appendChild(weightInput);
+    controlsRow.appendChild(weightLabel);
+    box.appendChild(controlsRow);
+
+    const tabs = document.createElement("div");
+    tabs.className = "calc-burn-tabs";
+    const frontBtn = document.createElement("button"); frontBtn.type = "button"; frontBtn.textContent = "Front";
+    const backBtn = document.createElement("button"); backBtn.type = "button"; backBtn.textContent = "Back";
+    function setView(v) {
+      state.view = v;
+      frontBtn.classList.toggle("active", v === "front");
+      backBtn.classList.toggle("active", v === "back");
+      state.editingKey = null;
+      redraw();
+    }
+    frontBtn.addEventListener("click", () => setView("front"));
+    backBtn.addEventListener("click", () => setView("back"));
+    frontBtn.classList.add("active");
+    tabs.appendChild(frontBtn); tabs.appendChild(backBtn);
+    box.appendChild(tabs);
+
+    const diagramWrap = document.createElement("div");
+    diagramWrap.className = "calc-burn-diagram";
+    box.appendChild(diagramWrap);
+
+    const legend = document.createElement("div");
+    legend.className = "calc-burn-legend";
+    calc.degreeOptions.forEach((d) => {
+      const item = document.createElement("span");
+      item.className = "calc-burn-legend-item deg" + d.id;
+      item.textContent = d.label;
+      legend.appendChild(item);
+    });
+    box.appendChild(legend);
+
+    const editor = document.createElement("div");
+    editor.className = "calc-burn-editor";
+    box.appendChild(editor);
+
+    const markedTableWrap = document.createElement("div");
+    box.appendChild(markedTableWrap);
+
+    const totalsEl = document.createElement("div");
+    totalsEl.className = "calc-burn-totals";
+    box.appendChild(totalsEl);
+
+    const ageTenNoteEl = document.createElement("p");
+    ageTenNoteEl.className = "calc-note";
+    box.appendChild(ageTenNoteEl);
+
+    const flagEl = document.createElement("p");
+    flagEl.className = "calc-flag";
+    flagEl.textContent = "⚠ " + calc.comorbidityWarning;
+    box.appendChild(flagEl);
+
+    const tbsaNote = document.createElement("p");
+    tbsaNote.className = "calc-note";
+    tbsaNote.textContent = calc.tbsaExclusionNote;
+    box.appendChild(tbsaNote);
+
+    box.appendChild(burnSourceEl(calc.tbsaSource, "TBSA chart:"));
+    calc.formulas.forEach((f) => {
+      box.appendChild(burnSourceEl(f.source, f.label + ":"));
+      if (f.secondarySource) box.appendChild(burnSourceEl(f.secondarySource, "Plain-language summary:"));
+    });
+
+    const resetBtn = document.createElement("button");
+    resetBtn.type = "button";
+    resetBtn.className = "calc-burn-opt calc-burn-opt--reset";
+    resetBtn.textContent = "Reset all";
+    resetBtn.addEventListener("click", () => { state.marks = {}; state.editingKey = null; redraw(); });
+    box.appendChild(resetBtn);
+
+    mountEl.innerHTML = "";
+    mountEl.appendChild(box);
+
+    function openEditorFor(shape) {
+      state.editingKey = shape.regionId + ":" + (shape.side || "mid") + ":" + state.view;
+      redraw();
+    }
+
+    function drawDiagram() {
+      diagramWrap.innerHTML = "";
+      const p = BURN_PROPORTIONS[burnAgeBandToTemplate(state.ageBand)];
+      const svg = document.createElementNS(BURN_SVGNS, "svg");
+      svg.setAttribute("viewBox", "0 0 200 " + p.viewH);
+      svg.setAttribute("class", "calc-burn-svg");
+      burnBuildShapes(p, state.view).forEach((shape) => {
+        const el = document.createElementNS(BURN_SVGNS, shape.tag);
+        Object.keys(shape.attrs).forEach((k) => el.setAttribute(k, shape.attrs[k]));
+        const key = shape.regionId + ":" + (shape.side || "mid") + ":" + state.view;
+        el.setAttribute("class", "calc-burn-region");
+        el.setAttribute("data-key", key);
+        const mark = state.marks[key];
+        if (burnIsCompleteMark(mark)) {
+          el.classList.add("has-value");
+          el.classList.add("deg" + mark.degree);
+        }
+        if (state.editingKey === key) el.classList.add("editing");
+        el.addEventListener("click", () => openEditorFor(shape));
+        const title = document.createElementNS(BURN_SVGNS, "title");
+        title.textContent = burnRegionLabel(calc, shape.regionId) +
+          (shape.side ? " (" + (shape.side === "L" ? "left" : "right") + ")" : "") + " — " + state.view;
+        el.appendChild(title);
+        svg.appendChild(el);
+      });
+      diagramWrap.appendChild(svg);
+    }
+
+    function commitMark(regionId, side, view, mark) {
+      const key = regionId + ":" + (side || "mid") + ":" + view;
+      state.marks[key] = { degree: mark.degree, fraction: mark.fraction, regionId, side, view };
+      redraw();
+    }
+
+    function drawEditor() {
+      editor.innerHTML = "";
+      if (!state.editingKey) {
+        editor.textContent = "Click a body region above to mark burn degree and extent.";
+        return;
+      }
+      const parts = state.editingKey.split(":");
+      // The key's side segment is "mid" for an unpaired region; normalize
+      // back to null so every consumer of a mark's .side can use one plain
+      // truthy check.
+      const regionId = parts[0], side = (parts[1] === "mid" ? null : parts[1]), view = parts[2];
+      const label = burnRegionLabel(calc, regionId) + (side ? " (" + (side === "L" ? "left" : "right") + ")" : "") + " — " + view;
+      const heading = document.createElement("div");
+      heading.appendChild(document.createElement("strong")).textContent = "Editing: ";
+      heading.appendChild(document.createTextNode(label));
+      editor.appendChild(heading);
+
+      const mark = state.marks[state.editingKey] || { degree: null, fraction: null };
+
+      const degRow = document.createElement("div");
+      degRow.className = "calc-burn-editor__row";
+      calc.degreeOptions.forEach((d) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "calc-burn-opt" + (mark.degree === d.id ? " selected" : "");
+        b.textContent = d.label;
+        b.addEventListener("click", () => { mark.degree = d.id; commitMark(regionId, side, view, mark); });
+        degRow.appendChild(b);
+      });
+      editor.appendChild(degRow);
+
+      const fracRow = document.createElement("div");
+      fracRow.className = "calc-burn-editor__row";
+      calc.fractionOptions.forEach((f) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "calc-burn-opt" + (mark.fraction === f ? " selected" : "");
+        b.textContent = f + "%";
+        b.addEventListener("click", () => { mark.fraction = f; commitMark(regionId, side, view, mark); });
+        fracRow.appendChild(b);
+      });
+      editor.appendChild(fracRow);
+
+      if (state.marks[state.editingKey]) {
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button"; clearBtn.className = "calc-burn-opt calc-burn-opt--reset";
+        clearBtn.textContent = "Clear this region";
+        clearBtn.addEventListener("click", () => { delete state.marks[state.editingKey]; redraw(); });
+        editor.appendChild(clearBtn);
+      }
+    }
+
+    function drawMarkedTable() {
+      markedTableWrap.innerHTML = "";
+      const keys = Object.keys(state.marks).filter((k) => burnIsCompleteMark(state.marks[k]));
+      if (!keys.length) return;
+      const table = document.createElement("table");
+      table.className = "calc-burn-marked";
+      const thead = document.createElement("tr");
+      ["Region", "View", "Degree", "Extent", "Contributes"].forEach((h) => {
+        const th = document.createElement("th"); th.textContent = h; thead.appendChild(th);
+      });
+      table.appendChild(thead);
+      keys.forEach((key) => {
+        const m = state.marks[key];
+        const viewMax = burnRegionViewMaxPct(calc, m.regionId, state.ageBand);
+        const contrib = viewMax * (m.fraction / 100);
+        const tr = document.createElement("tr");
+        const label = burnRegionLabel(calc, m.regionId) + (m.side ? " (" + m.side + ")" : "");
+        const degLabel = burnDegreeDef(calc, m.degree).label;
+        [label, m.view, degLabel, m.fraction + "%", contrib.toFixed(1) + "%"].forEach((val) => {
+          const td = document.createElement("td"); td.textContent = val; tr.appendChild(td);
+        });
+        table.appendChild(tr);
+      });
+      markedTableWrap.appendChild(table);
+    }
+
+    function updateTotals() {
+      let tbsaFluid = 0, tbsaFirstDegree = 0;
+      Object.keys(state.marks).filter((k) => burnIsCompleteMark(state.marks[k])).forEach((key) => {
+        const m = state.marks[key];
+        const contrib = burnRegionViewMaxPct(calc, m.regionId, state.ageBand) * (m.fraction / 100);
+        if (burnDegreeDef(calc, m.degree).countsTowardFluid) tbsaFluid += contrib;
+        else tbsaFirstDegree += contrib;
+      });
+
+      totalsEl.innerHTML = "";
+      const line = (text) => {
+        totalsEl.appendChild(document.createTextNode(text));
+        totalsEl.appendChild(document.createElement("br"));
+      };
+      line("TBSA (2nd+3rd degree): " + tbsaFluid.toFixed(1) + "%");
+      line("1st-degree area (excluded from fluid calc): " + tbsaFirstDegree.toFixed(1) + "%");
+
+      if (state.weightKg && tbsaFluid > 0) {
+        calc.formulas.forEach((f) => {
+          const total24 = f.mlPerKgPerPctTbsa * state.weightKg * tbsaFluid;
+          if (f.firstPeriodFraction) {
+            const firstPart = total24 * f.firstPeriodFraction;
+            const secondPart = total24 - firstPart;
+            line(f.label + ": " + Math.round(total24) + " mL over " + f.periodHours + "h — " +
+              Math.round(firstPart) + " mL in first " + f.firstPeriodHours + "h (from time of injury), " +
+              Math.round(secondPart) + " mL over remaining " + (f.periodHours - f.firstPeriodHours) + "h");
+          } else {
+            line(f.label + ": ~" + Math.round(total24) + " mL over " + f.periodHours + "h starting estimate — titrate to urine output " + f.titrateToUrineOutput);
+          }
+        });
+      } else {
+        line("Enter weight and mark at least one 2nd/3rd-degree region to calculate fluid volumes.");
+      }
+
+      ageTenNoteEl.style.display = state.ageBand === "10" ? "" : "none";
+      ageTenNoteEl.textContent = calc.ageTenNote;
+    }
+
+    function redraw() {
+      drawDiagram();
+      drawEditor();
+      drawMarkedTable();
+      updateTotals();
+    }
+
+    redraw();
   }
 
   if (calcListEl) {

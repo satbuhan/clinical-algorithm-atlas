@@ -102,10 +102,135 @@
   font-size: 0.78rem;
   line-height: 1.5;
   color: var(--ink-soft);
+  overflow-wrap: anywhere;
 }
 .calc-flag {
   margin: 0.4rem 0 0;
   font-family: var(--font-sans);
   font-size: 0.74rem;
   color: var(--alarm);
+}
+
+/* ---- burn-fluid-tbsa calculator type (Parkland / ABA) ----
+   A region-picker body diagram plus a live dual-formula fluid readout.
+   Shares .calc-note/.calc-source/.calc-flag above for its explanatory
+   text, citations and comorbidity warning; everything else below is
+   specific to this one calculator type. No part of this persists state
+   (no localStorage) — same no-carryover-between-patients rule as every
+   other calculator here. */
+.calc-burn-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.calc-burn-controls select, .calc-burn-controls input[type="number"] {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  width: 5.5rem;
+}
+.calc-burn-tabs { display: flex; gap: 0.4rem; margin-bottom: 0.5rem; }
+.calc-burn-tabs button {
+  all: unset;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.22rem 0.75rem;
+  border: 1px solid var(--accent-soft);
+  border-radius: 999px;
+  color: var(--ink);
+}
+.calc-burn-tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.calc-burn-diagram { display: flex; justify-content: center; margin: 0.4rem 0; }
+.calc-burn-svg { width: 100%; max-width: 220px; height: auto; display: block; touch-action: manipulation; }
+.calc-burn-region {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1;
+  cursor: pointer;
+}
+.calc-burn-region:hover { fill: var(--accent-wash); }
+.calc-burn-region.has-value.deg1 { fill: var(--accent-soft); }
+.calc-burn-region.has-value.deg2 { fill: var(--accent); }
+.calc-burn-region.has-value.deg3 { fill: var(--alarm); }
+.calc-burn-region.editing { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 3 2; }
+
+.calc-burn-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+}
+.calc-burn-legend-item { display: flex; align-items: center; gap: 0.3rem; }
+.calc-burn-legend-item::before {
+  content: "";
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+.calc-burn-legend-item.deg1::before { background: var(--accent-soft); }
+.calc-burn-legend-item.deg2::before { background: var(--accent); }
+.calc-burn-legend-item.deg3::before { background: var(--alarm); }
+
+.calc-burn-editor {
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-box);
+  padding: 0.5rem 0.65rem;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+.calc-burn-editor__row { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.35rem; }
+.calc-burn-opt {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.calc-burn-opt.selected { background: var(--accent); color: #fff; border-color: var(--accent); }
+.calc-burn-opt--reset { margin-top: 0.5rem; }
+
+table.calc-burn-marked {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+table.calc-burn-marked th, table.calc-burn-marked td {
+  border-bottom: 1px solid var(--rule-strong);
+  padding: 0.2rem 0.3rem;
+  text-align: left;
+}
+
+.calc-burn-totals {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--ink);
+  line-height: 1.6;
+  margin: 0.4rem 0;
 }
