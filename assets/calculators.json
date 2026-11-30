@@ -202,6 +202,9 @@
       ],
       "comorbidityWarning": "In patients with chronic kidney disease, coronary artery disease, or congestive heart failure, both formulas are starting estimates only — resuscitation must be titrated against urine output and haemodynamic status, with a low threshold for more invasive monitoring and specialist input, to avoid precipitating fluid overload.",
       "tbsaExclusionNote": "Only 2nd- and 3rd-degree (partial- and full-thickness) burned area counts toward the fluid calculation. 1st-degree/superficial burns are tracked separately below and excluded, per both formulas' original derivations.",
+      "resuscitationThresholdAdultPct": 20,
+      "resuscitationThresholdPediatricPct": 15,
+      "belowResuscitationThresholdNote": "Below this level (adult <20%, paediatric <15% 2nd/3rd-degree TBSA), formula-based IV fluid resuscitation is not the standard approach in most protocols — oral intake ± maintenance IV fluids are generally considered adequate. The calculated volume above is a reference figure, not an indication to begin resuscitation at this extent.",
       "lastVerified": "2026-11-30",
       "sourceReport": "calculator-sourcebook/calculators/burn_fluid_resuscitation.md"
     }

@@ -655,6 +655,16 @@
     totalsEl.className = "calc-burn-totals";
     colRight.appendChild(totalsEl);
 
+    // Shown only when the marked 2nd+3rd-degree TBSA falls below the
+    // extent at which formula-based IV resuscitation is the standard
+    // approach (adult/paediatric thresholds come from calc data, sourced
+    // from the same ABA 2024 guideline already cited below) — the
+    // formula still computes a number below that extent, but it isn't a
+    // clinical indication to start resuscitation at that size.
+    const thresholdNoteEl = document.createElement("p");
+    thresholdNoteEl.className = "calc-note";
+    colRight.appendChild(thresholdNoteEl);
+
     const ageTenNoteEl = document.createElement("p");
     ageTenNoteEl.className = "calc-note";
     colRight.appendChild(ageTenNoteEl);
@@ -847,7 +857,8 @@
 
     function updateTotals() {
       let tbsaFluid = 0, tbsaFirstDegree = 0;
-      Object.keys(state.marks).filter((k) => burnIsCompleteMark(state.marks[k])).forEach((key) => {
+      const completeKeys = Object.keys(state.marks).filter((k) => burnIsCompleteMark(state.marks[k]));
+      completeKeys.forEach((key) => {
         const m = state.marks[key];
         const contrib = burnEffectiveContribPct(calc, m, state.ageBand);
         if (burnDegreeDef(calc, m.degree).countsTowardFluid) tbsaFluid += contrib;
@@ -878,6 +889,11 @@
       } else {
         line("Enter weight and save at least one 2nd/3rd-degree region to calculate fluid volumes.");
       }
+
+      const threshold = state.ageBand === "adult" ? calc.resuscitationThresholdAdultPct : calc.resuscitationThresholdPediatricPct;
+      const belowThreshold = completeKeys.length > 0 && threshold != null && tbsaFluid < threshold;
+      thresholdNoteEl.style.display = belowThreshold ? "" : "none";
+      thresholdNoteEl.textContent = belowThreshold ? calc.belowResuscitationThresholdNote : "";
 
       ageTenNoteEl.style.display = state.ageBand === "10" ? "" : "none";
       ageTenNoteEl.textContent = calc.ageTenNote;
