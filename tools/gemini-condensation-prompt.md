@@ -6,6 +6,19 @@ is too long to upload directly into the atlas-build session. See
 `METHODOLOGY.md`'s "Manuscript condensation via external AI" section for why
 this step exists and what it does and doesn't replace.
 
+v4 (2026-12-26) — added a flowchart-inventory step at the top of "## 4.
+Clinical content", for a manuscript that describes or shows more than one
+distinct clinical-decision diagram (e.g. a broad review on shock with a
+separate epinephrine-vs-vasopressin sub-comparison and a separate overall-
+approach-to-shock diagram). Gemini now lists every distinct diagram first —
+title, figure/page location, and whether it reads as standalone or as a
+nested sub-panel of a larger umbrella figure — before doing the existing
+box-by-box extraction once per diagram. Gemini only inventories and flags
+this; it does not decide how many tool repos the atlas ends up with — that
+split is still a human call, made after seeing the inventory and the actual
+figure(s). On a single-flowchart manuscript (the common case so far) this
+step just reports "1 flowchart, standalone" and adds no real overhead.
+
 v3 (2026-11-17) — merged in a separate box-by-box figure-extraction variant
 that had been used ad hoc for manuscripts with their own figure (now one
 prompt handles both a manuscript-with-figure and a text-only manuscript, see
@@ -69,9 +82,36 @@ limitations the manuscript states about its own methodology. Keep this short
 
 ## 4. Clinical content
 
-**If a figure/algorithm image is attached:** go through EVERY labeled box,
-diamond, and branch in it, in the figure's own reading order. For each one
-give:
+**Step 1 — Flowchart inventory (always do this first, even if there is only
+one):**
+List every distinct clinical-decision diagram/algorithm the manuscript
+describes or whose image is attached. For each one give:
+- A short working title (e.g. "Epinephrine vs. vasopressin in cardiac
+  arrest" vs. "Overall approach to shock")
+- Which figure number/page it is, or "described in text only, no figure
+  provided" if there's no image for it
+- One sentence on whether it reads as standalone — a clinical decision a
+  reader would look up on its own — or as a sub-panel/sub-branch nested
+  inside a larger umbrella figure; if nested, name the parent figure and
+  where in it
+- If you cannot tell whether two diagrams are independent or nested, say so
+  explicitly (`UNCLEAR — manuscript/figure shows: "..."`) rather than
+  deciding it yourself. This inventory is information for the humans who
+  will decide how to split this into tools afterward — it is not your
+  decision to make.
+
+On a manuscript with only one diagram, this step is one line: name it,
+locate it, say "standalone" (or "the only one, so the question doesn't
+apply"), then move to Step 2 as before.
+
+**Step 2 — Box-by-box extraction, once per flowchart listed in Step 1:**
+Repeat the following separately for EACH flowchart from the inventory
+above, each under its own `### <working title>` subheading so the content
+from different diagrams never blurs together.
+
+**If a figure/algorithm image is attached (for this flowchart):** go through
+EVERY labeled box, diamond, and branch in it, in the figure's own reading
+order. For each one give:
 - The box's exact label text, transcribed by you from the image, so it can
   be cross-checked directly against the figure
 - What this step means, drawn from the manuscript's own text (never your own
@@ -102,8 +142,9 @@ figure and the manuscript text disagree anywhere, or a branch's logic is
 ambiguous, say so explicitly (`UNCLEAR — manuscript says: "<exact quote>"`)
 rather than resolving it yourself.
 
-**If no figure is attached:** organise this section by topic or decision
-point instead, following the manuscript's own structure. For every claim,
+**If no figure is attached for this flowchart:** organise this subsection by
+topic or decision point instead, following the manuscript's own structure
+for that flowchart. For every claim,
 tag it with the reference number(s) that support it, exactly as numbered in
 the manuscript — e.g. "Lipid emulsion is rescue-only, not first-line
 [12,47]." Never paraphrase a numeric threshold, dose, or cutoff — copy the
