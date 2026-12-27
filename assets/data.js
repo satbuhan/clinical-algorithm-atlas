@@ -186,6 +186,17 @@ const TOOLS = [
     added: "2026-11-04"
   },
   {
+    id: "dopamine-shock",
+    title: "Rational Use of Dopamine",
+    subtitle: "Shock & Acute Haemodynamic Instability",
+    specialty: "resuscitation",
+    summary: "Interactive, referenced walkthrough of when dopamine is — and is not — the right vasoactive agent, across adult septic/vasodilatory shock, cardiogenic shock, symptomatic bradycardia, and children/neonates, with shared monitoring and safety limits, and the 'renal-dose dopamine' myth addressed as a standing caveat.",
+    url: "https://satbuhan.github.io/dopamine-shock-protocol/",
+    repo: "https://github.com/satbuhan/dopamine-shock-protocol",
+    thumb: "assets/thumbs/dopamine-shock.png",
+    added: "2026-12-27"
+  },
+  {
     id: "wbct-trauma",
     title: "Whole-Body CT in Traumatic Shock",
     subtitle: "A Stepwise Decision Algorithm",

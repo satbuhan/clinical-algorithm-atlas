@@ -20,6 +20,7 @@ clinical domain — decided jointly with Dr. Özgür Karcıoğlu on 2026-11-09; 
 | Tool | Category | Repo |
 |---|---|---|
 | [Vasopressor Agent Selection — Aminergic Agents in Shock States](https://satbuhan.github.io/vasopressor-shock-protocol/) | Resuscitation & Airway Management | [vasopressor-shock-protocol](https://github.com/satbuhan/vasopressor-shock-protocol) |
+| [Rational Use of Dopamine — Shock & Acute Haemodynamic Instability](https://satbuhan.github.io/dopamine-shock-protocol/) | Resuscitation & Airway Management | [dopamine-shock-protocol](https://github.com/satbuhan/dopamine-shock-protocol) |
 | [Epinephrine/Adrenaline Revisited — Contemporary Decision-Making Algorithm](https://satbuhan.github.io/epinephrine-revisited-protocol/) | Resuscitation & Airway Management | [epinephrine-revisited-protocol](https://github.com/satbuhan/epinephrine-revisited-protocol) |
 | [Selection of a Neuromuscular Blocking Agent — Succinylcholine vs Rocuronium for Rapid Sequence Induction and Intubation](https://satbuhan.github.io/succinylcholine-rocuronium-protocol/) | Resuscitation & Airway Management | [succinylcholine-rocuronium-protocol](https://github.com/satbuhan/succinylcholine-rocuronium-protocol) |
 | [Acute Aortic Dissection — Initial Medical Management](https://satbuhan.github.io/aortic-dissection-protocol/) | Cardiovascular Emergencies | [aortic-dissection-protocol](https://github.com/satbuhan/aortic-dissection-protocol) |
