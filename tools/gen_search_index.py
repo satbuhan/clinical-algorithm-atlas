@@ -77,6 +77,8 @@ REPOS = [
     "peramivir-oseltamivir-protocol",
     "cmv-immunosuppressed-protocol",
     "semaglutide-overdose-protocol",
+    "dopamine-shock-protocol",
+    "epinephrine-vasopressin-protocol",
 ]
 
 

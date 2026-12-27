@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-21",
+  "generated": "2026-12-27",
   "terms": {
     "cyp2d6": [
       {
@@ -107,6 +107,16 @@
         "full": "acute kidney injury",
         "def": "A sudden decline in kidney function. Here it is most often driven by volume depletion from protracted vomiting rather than by a direct toxic effect of the drug on the kidney.",
         "nodeId": null
+      },
+      {
+        "tool": "dopamine-shock-protocol",
+        "title": "Rational Use of Dopamine",
+        "subtitle": "Shock & Acute Haemodynamic Instability",
+        "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+        "match": "AKI",
+        "full": "acute kidney injury",
+        "def": "An abrupt decline in kidney function, historically (and incorrectly) believed to be preventable with low-dose 'renal-dose' dopamine.",
+        "nodeId": "no-renal-dose"
       }
     ],
     "rass": [
@@ -791,6 +801,16 @@
         "full": "",
         "def": "A standardised framework (high / moderate / low / very low) for rating how confident reviewers are in an effect estimate.",
         "nodeId": "leukopenia_neutropenia"
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "GRADE",
+        "full": "",
+        "def": "Grading of Recommendations Assessment, Development and Evaluation — the framework used to rate the certainty of evidence (high/moderate/low/very low) behind each outcome in this review.",
+        "nodeId": "footer-note"
       }
     ],
     "map": [
@@ -813,6 +833,180 @@
         "full": "mean arterial pressure",
         "def": "The average arterial pressure over a cardiac cycle, used here as the resuscitation target for vasopressor titration in vasoplegic-phenotype shock.",
         "nodeId": "vasoplegic"
+      },
+      {
+        "tool": "dopamine-shock-protocol",
+        "title": "Rational Use of Dopamine",
+        "subtitle": "Shock & Acute Haemodynamic Instability",
+        "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+        "match": "MAP",
+        "full": "mean arterial pressure",
+        "def": "The average pressure driving organ perfusion across the cardiac cycle; a common resuscitation target (often ≥ 65 mmHg) in shock states.",
+        "nodeId": "tx-septic"
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "MAP",
+        "full": "mean arterial pressure",
+        "def": "The average pressure driving organ perfusion across the cardiac cycle; a standard post-ROSC resuscitation target.",
+        "nodeId": null
+      }
+    ],
+    "mcs": [
+      {
+        "tool": "vasopressor-shock-protocol",
+        "title": "Vasopressor Agent Selection",
+        "subtitle": "Aminergic Agents in Shock States",
+        "url": "https://satbuhan.github.io/vasopressor-shock-protocol/",
+        "match": "MCS",
+        "full": "mechanical circulatory support",
+        "def": "Devices that mechanically augment or replace cardiac output — intra-aortic balloon pumps, percutaneous ventricular assist devices, or extracorporeal life support — used as a rescue option in cardiogenic shock once pharmacological support alone is failing.",
+        "nodeId": "rescue-agents"
+      },
+      {
+        "tool": "dopamine-shock-protocol",
+        "title": "Rational Use of Dopamine",
+        "subtitle": "Shock & Acute Haemodynamic Instability",
+        "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+        "match": "MCS",
+        "full": "mechanical circulatory support",
+        "def": "Devices (e.g. intra-aortic balloon pump, ECMO, percutaneous ventricular assist devices) that mechanically augment or replace cardiac output in refractory cardiogenic shock.",
+        "nodeId": "tx-cardiogenic"
+      }
+    ],
+    "aha": [
+      {
+        "tool": "epinephrine-revisited-protocol",
+        "title": "Epinephrine/Adrenaline Revisited",
+        "subtitle": "Contemporary Decision-Making Algorithm",
+        "url": "https://satbuhan.github.io/epinephrine-revisited-protocol/",
+        "match": "AHA",
+        "full": "American Heart Association",
+        "def": "US professional body issuing advanced cardiovascular life support guidelines, most recently updated in 2020.",
+        "nodeId": "epi_ivio"
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "AHA",
+        "full": "American Heart Association",
+        "def": "The other of the two major guideline bodies whose periodic Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care this review draws on.",
+        "nodeId": "epi-action"
+      }
+    ],
+    "erc": [
+      {
+        "tool": "epinephrine-revisited-protocol",
+        "title": "Epinephrine/Adrenaline Revisited",
+        "subtitle": "Contemporary Decision-Making Algorithm",
+        "url": "https://satbuhan.github.io/epinephrine-revisited-protocol/",
+        "match": "ERC",
+        "full": "European Resuscitation Council",
+        "def": "European counterpart to the AHA issuing resuscitation guidelines, most recently updated in 2021.",
+        "nodeId": "epi_ivio"
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "ERC",
+        "full": "European Resuscitation Council",
+        "def": "One of the two guideline bodies (with the AHA) whose periodically updated recommendations set vasopressor practice; cited here by its 2021 and 2025 adult advanced life support guidelines.",
+        "nodeId": "epi-action"
+      }
+    ],
+    "ssc": [
+      {
+        "tool": "epinephrine-revisited-protocol",
+        "title": "Epinephrine/Adrenaline Revisited",
+        "subtitle": "Contemporary Decision-Making Algorithm",
+        "url": "https://satbuhan.github.io/epinephrine-revisited-protocol/",
+        "match": "SSC",
+        "full": "Surviving Sepsis Campaign",
+        "def": "International sepsis guideline initiative; its 2021 guidelines place noradrenaline first-line and epinephrine second-line in septic shock.",
+        "nodeId": null
+      },
+      {
+        "tool": "dopamine-shock-protocol",
+        "title": "Rational Use of Dopamine",
+        "subtitle": "Shock & Acute Haemodynamic Instability",
+        "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+        "match": "SSC",
+        "full": "Surviving Sepsis Campaign",
+        "def": "The international guideline body whose periodically updated recommendations (cited here: 2021 adult, and the paediatric guideline) set first-line vasopressor recommendations in septic shock.",
+        "nodeId": null
+      }
+    ],
+    "rosc": [
+      {
+        "tool": "epinephrine-revisited-protocol",
+        "title": "Epinephrine/Adrenaline Revisited",
+        "subtitle": "Contemporary Decision-Making Algorithm",
+        "url": "https://satbuhan.github.io/epinephrine-revisited-protocol/",
+        "match": "ROSC",
+        "full": "return of spontaneous circulation",
+        "def": "Restoration of a perfusing rhythm after cardiac arrest; post-ROSC myocardial dysfunction is a recognised epinephrine-related complication.",
+        "nodeId": "epi_ivio"
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "ROSC",
+        "full": "return of spontaneous circulation",
+        "def": "Restoration of a palpable pulse and measurable blood pressure during or after resuscitation, without ongoing chest compressions.",
+        "nodeId": "epi-action"
+      }
+    ],
+    "ohca": [
+      {
+        "tool": "epinephrine-revisited-protocol",
+        "title": "Epinephrine/Adrenaline Revisited",
+        "subtitle": "Contemporary Decision-Making Algorithm",
+        "url": "https://satbuhan.github.io/epinephrine-revisited-protocol/",
+        "match": "OHCA",
+        "full": "out-of-hospital cardiac arrest",
+        "def": "The population studied in the PARAMEDIC2 trial of standard-dose epinephrine.",
+        "nodeId": null
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "OHCA",
+        "full": "out-of-hospital cardiac arrest",
+        "def": "Cardiac arrest occurring outside a hospital, typically managed first by emergency medical services.",
+        "nodeId": "setting-decision"
+      }
+    ],
+    "paramedic2": [
+      {
+        "tool": "epinephrine-revisited-protocol",
+        "title": "Epinephrine/Adrenaline Revisited",
+        "subtitle": "Contemporary Decision-Making Algorithm",
+        "url": "https://satbuhan.github.io/epinephrine-revisited-protocol/",
+        "match": "PARAMEDIC2",
+        "full": "",
+        "def": "Double-blind RCT (n=8,014) of IV epinephrine vs placebo in OHCA; showed improved 30-day survival (OR 1.39) but no improvement in favourable neurological outcome.",
+        "nodeId": "epi_ivio"
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "PARAMEDIC2",
+        "full": "",
+        "def": "The UK placebo-controlled RCT of epinephrine in out-of-hospital cardiac arrest, which found increased ROSC and 30-day survival but no significant gain in survival with favourable neurological outcome.",
+        "nodeId": "epi-action"
       }
     ],
     "nmda": [
@@ -835,6 +1029,28 @@
         "full": "N-methyl-D-aspartate receptor",
         "def": "The receptor ketamine non-competitively blocks, producing dissociative sedation while relatively preserving airway reflexes and respiratory drive.",
         "nodeId": "halo_midazolam_withdrawal"
+      }
+    ],
+    "pci": [
+      {
+        "tool": "tenecteplase-alteplase-stemi-protocol",
+        "title": "Tenecteplase versus Alteplase",
+        "subtitle": "Fibrinolysis in STEMI When Timely Primary PCI Is Not Available",
+        "url": "https://satbuhan.github.io/tenecteplase-alteplase-stemi-protocol/",
+        "match": "PCI",
+        "full": "percutaneous coronary intervention",
+        "def": "Catheter-based mechanical reperfusion (balloon angioplasty ± stenting) of the occluded coronary artery — the preferred reperfusion strategy whenever it can be delivered within the guideline time window.",
+        "nodeId": "fmc_pci_120"
+      },
+      {
+        "tool": "epinephrine-vasopressin-protocol",
+        "title": "Epinephrine versus Vasopressin",
+        "subtitle": "Adult Cardiac Arrest",
+        "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+        "match": "PCI",
+        "full": "percutaneous coronary intervention",
+        "def": "Catheter-based coronary revascularisation, indicated after ROSC when the arrest is thought to be due to acute coronary occlusion.",
+        "nodeId": null
       }
     ],
     "rob 2": [
@@ -931,6 +1147,28 @@
         "full": "number needed to treat",
         "def": "The number of patients who would need to receive the intervention, compared with the control, for one additional patient to benefit. For 90-day mortality with prolonged beta-lactam infusion, the largest pooled meta-analysis behind this pathway estimated an NNT of roughly 26 — consistent with a real but modest absolute effect.",
         "nodeId": "continuous"
+      }
+    ],
+    "pocus": [
+      {
+        "tool": "semaglutide-overdose-protocol",
+        "title": "Semaglutide Overdose",
+        "subtitle": "Recognition & Management",
+        "url": "https://satbuhan.github.io/semaglutide-overdose-protocol/",
+        "match": "POCUS",
+        "full": "point-of-care ultrasound",
+        "def": "Bedside ultrasound used here to assess gastric content directly, since semaglutide's delayed gastric emptying means a patient can have a stomach full of retained contents despite a normal reported fasting time.",
+        "nodeId": null
+      },
+      {
+        "tool": "dopamine-shock-protocol",
+        "title": "Rational Use of Dopamine",
+        "subtitle": "Shock & Acute Haemodynamic Instability",
+        "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+        "match": "POCUS",
+        "full": "point-of-care ultrasound",
+        "def": "Bedside ultrasound performed by the treating clinician to rapidly assess cardiac function, volume status, and shock phenotype.",
+        "nodeId": "assess"
       }
     ]
   }

@@ -81,6 +81,8 @@ REPOS = [
     "peramivir-oseltamivir-protocol",
     "cmv-immunosuppressed-protocol",
     "semaglutide-overdose-protocol",
+    "dopamine-shock-protocol",
+    "epinephrine-vasopressin-protocol",
 ]
 
 # Reviewed by hand: (repo, lowercased term) pairs that share a GLOSSARY

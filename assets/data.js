@@ -197,6 +197,17 @@ const TOOLS = [
     added: "2026-12-27"
   },
   {
+    id: "epinephrine-vasopressin",
+    title: "Epinephrine versus Vasopressin",
+    subtitle: "Adult Cardiac Arrest",
+    specialty: "resuscitation",
+    summary: "Interactive, referenced walkthrough of vasopressor choice in adult cardiac arrest: why epinephrine remains the standard agent in both out-of-hospital and in-hospital arrest, why vasopressin should not be added in out-of-hospital arrest, and when a vasopressin-corticosteroid combination may be considered — only within a research protocol or local policy — in in-hospital arrest.",
+    url: "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+    repo: "https://github.com/satbuhan/epinephrine-vasopressin-protocol",
+    thumb: "assets/thumbs/epinephrine-vasopressin.png",
+    added: "2026-12-27"
+  },
+  {
     id: "wbct-trauma",
     title: "Whole-Body CT in Traumatic Shock",
     subtitle: "A Stepwise Decision Algorithm",

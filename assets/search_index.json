@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-21",
+  "generated": "2026-12-27",
   "entries": [
     {
       "tool": "aortic-dissection-protocol",
@@ -4239,6 +4239,240 @@
       "nodeId": "admit",
       "nodeLabel": "ADMIT",
       "text": "ADMIT — Intractable vomiting; hypovolaemia; AKI; hypoglycaemia; pancreatitis or ketoacidosis; suspected insulin-containing product; deliberate self-harm; paediatric exposure. — Admission is for the patient who cannot maintain hydration, has a renal or metabolic complication in progress, may have been exposed to an insulin-containing falsified product, needs psychiatric assessment after deliberate self-harm, or is a child with a significant exposure. — Listing \"suspected insulin-containing product\" and \"deliberate self-harm\" as admission criteria in their own right, alongside the medical complications, keeps the falsified-product and psychiatric-risk branches from being discharged early just because the metabolic picture alone looks stable. — No numerical admission cutoff (a lab value, a vital sign, a volume of vomiting) is stated for any of these criteria. — The figure's \"paediatric exposure\" is broader than the manuscript's own narrower phrase (\"inadvertent paediatric injection of a substantial adult dose\"), and the figure's \"pancreatitis or ketoacidosis\" omits the qualifier \"suspected\" that the manuscript's text and Table 3 both retain. — A counterfeit medication sold as semaglutide. Confirmed cases have actually contained insulin, which is why severe or recurrent hypoglycaemia is the trigger that specifically raises this possibility rather than a straightforward semaglutide overdose."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "tool",
+      "nodeId": null,
+      "nodeLabel": null,
+      "text": "Rational Use of Dopamine Shock & Acute Haemodynamic Instability"
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "entry",
+      "nodeLabel": "Haemodynamic instability requiring vasoactive support",
+      "text": "Haemodynamic instability requiring vasoactive support — Entry point for any acutely unstable patient — adult, child, or neonate — with circulatory failure or unstable bradycardia requiring pharmacological blood pressure, chronotropic, or perfusion support. — Acute circulatory failure leads to cellular hypoxia, irreversible organ dysfunction, and death if perfusion pressure is not promptly restored when fluids alone are insufficient or inappropriate."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "assess",
+      "nodeLabel": "Resuscitate (fluids as indicated) • ECG monitoring • arterial line",
+      "text": "Resuscitate (fluids as indicated) • ECG monitoring • arterial line — Identify the dominant haemodynamic phenotype (clinical + POCUS) — Perform fluid resuscitation where appropriate, establish continuous electrocardiographic and invasive arterial pressure monitoring, and classify the shock/instability mechanism using clinical perfusion markers and point-of-care ultrasound (POCUS) before or alongside vasoactive selection. — Vasopressors are indicated when fluid resuscitation is insufficient or inappropriate; POCUS and clinical assessment identify the underlying phenotype (vasodilatory, cardiogenic, bradycardic) so vasoactive therapy targets the true physiological deficit, while ECG and arterial lines detect arrhythmias and rapid pressure swings. — point-of-care ultrasound — Bedside ultrasound performed by the treating clinician to rapidly assess cardiac function, volume status, and shock phenotype. — electrocardiogram — Continuous electrical monitoring of cardiac rhythm, used here to detect arrhythmias precipitated by vasoactive agents."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "phen-septic",
+      "nodeLabel": "Adult septic / vasodilatory shock",
+      "text": "Adult septic / vasodilatory shock — The dominant phenotype is vasodilatory — septic or otherwise — with low systemic vascular resistance as the primary circulatory problem. — Phenotyping drives agent selection: a vasodilatory process calls for a potent α1-vasoconstrictor as first-line therapy."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "phen-cardiogenic",
+      "nodeLabel": "Cardiogenic shock",
+      "text": "Cardiogenic shock — The dominant phenotype is primary pump failure — the heart cannot generate adequate cardiac output despite adequate or elevated filling pressures. — Cardiogenic shock calls for a different pressor strategy than vasodilatory shock, since the myocardium is already failing and cannot tolerate added arrhythmic or oxygen-demand burden."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "phen-brady",
+      "nodeLabel": "Symptomatic bradycardia",
+      "text": "Symptomatic bradycardia — The dominant problem is an inappropriately slow heart rate causing hypoperfusion, hypotension, or altered mental status. — Symptomatic bradycardia is a chronotropic problem first, not primarily a vasoconstriction problem, which is why its first-line therapy (atropine, then pacing) differs from the other phenotypes."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "phen-peds",
+      "nodeLabel": "Children / neonates",
+      "text": "Children / neonates — The patient is a child or neonate, for whom the evidence base and preferred first-line agents diverge from the adult pathways above. — Paediatric and neonatal physiology, trial evidence, and endocrine sensitivity to dopamine differ enough from adult data that age group is treated as its own branching decision rather than folded into the adult phenotypes."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "tx-septic",
+      "nodeLabel": "Norepinephrine is first-line (SSC 2021)",
+      "text": "Norepinephrine is first-line (SSC 2021) — Dopamine ONLY if norepinephrine unavailable, or bradycardia with low arrhythmic risk: start 5 µg/kg/min, titrate to MAP ≥ 65 mmHg (≤ 20) — Use norepinephrine first-line in adult septic or vasodilatory shock; restrict dopamine strictly to resource-limited settings lacking norepinephrine, or to rare patients with absolute/relative bradycardia and low risk of tachyarrhythmia. — In RCTs (e.g. SOAP II) and meta-analyses, dopamine offers no survival benefit over norepinephrine — and pooled data suggest higher mortality — while roughly doubling arrhythmic events (24.1% vs. 12.4% in SOAP II; RR 2.34 in meta-analysis); dopamine is also a weaker α1-vasoconstrictor. — Dopamine starting dose — 5 µg/kg/min continuous IV infusion — Target — MAP ≥ 65 mmHg — Usual maximum — ≤ 20 µg/kg/min — mean arterial pressure — The average pressure driving organ perfusion across the cardiac cycle; a common resuscitation target (often ≥ 65 mmHg) in shock states. — A large multicentre RCT (De Backer et al., 2010) comparing dopamine with norepinephrine as first-line vasopressor in shock, which found more arrhythmic events with dopamine and higher mortality in its cardiogenic-shock subgroup."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "tx-cardiogenic",
+      "nodeLabel": "Norepinephrine ± inotrope (dobutamine/milrinone); consider MCS if refractory",
+      "text": "Norepinephrine ± inotrope (dobutamine/milrinone); consider MCS if refractory — AVOID dopamine (↑ arrhythmia, ↑ mortality); brief bridge only if hypotension with bradycardia — Treat hypotensive cardiogenic shock with norepinephrine, adding an inodilator (dobutamine or milrinone) or mechanical circulatory support (MCS) if refractory; avoid dopamine except as a temporary bridge in hypotensive patients with inappropriate bradycardia awaiting revascularisation or pacing. — Dopamine increases myocardial oxygen consumption and is strongly pro-arrhythmic in an ischaemic or failing ventricle; both the SOAP II cardiogenic-shock subgroup (P = 0.03) and dedicated meta-analyses showed higher 28-day mortality (RR 1.61) and arrhythmias (RR 3.43) compared with norepinephrine. — Avoid in the presence of tachycardia, atrial fibrillation, or ventricular ectopy — no separate cardiogenic dose is specified beyond general bridge titration. — mechanical circulatory support — Devices (e.g. intra-aortic balloon pump, ECMO, percutaneous ventricular assist devices) that mechanically augment or replace cardiac output in refractory cardiogenic shock. — A large multicentre RCT (De Backer et al., 2010) comparing dopamine with norepinephrine as first-line vasopressor in shock, which found more arrhythmic events with dopamine and higher mortality in its cardiogenic-shock subgroup."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "tx-brady",
+      "nodeLabel": "Atropine; treat reversible causes",
+      "text": "Atropine; treat reversible causes — If unresponsive: dopamine 5–20 µg/kg/min OR epinephrine infusion OR transcutaneous pacing → arrange transvenous / permanent pacing — Administer atropine first and correct reversible causes (e.g. hyperkalaemia, drug toxicity, acute myocardial ischaemia); if unstable bradycardia persists, start a dopamine infusion (or epinephrine infusion, or transcutaneous pacing) as a bridge to transvenous or permanent pacing. — Dopamine provides β1-mediated chronotropy and pressor support when pacing is unavailable, ineffective, or poorly tolerated; supported by 2025 AHA ALS and 2018 ACC/AHA/HRS guidelines and the PrePACE feasibility trial, which showed comparable survival to prehospital transcutaneous pacing (70% vs. 69%). — Dopamine — 5–20 µg/kg/min continuous IV infusion, titrated to heart rate and perfusion"
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "tx-peds",
+      "nodeLabel": "Paediatric septic shock: epinephrine or norepinephrine preferred over dopamine",
+      "text": "Paediatric septic shock: epinephrine or norepinephrine preferred over dopamine — Neonates: dopamine may be used if treatment needed; guide by perfusion; note endocrine effects — In fluid-refractory paediatric septic shock, choose epinephrine or norepinephrine rather than dopamine; in neonates with hypotension judged to require treatment, dopamine remains an option if guided by clinical/echocardiographic perfusion rather than blood-pressure numbers alone, keeping pituitary suppression in mind. — Paediatric septic-shock RCTs showed higher 28-day mortality (20.6% vs. 7%, OR 6.5) and slower 1-hour shock resolution (13% vs. 41%) with dopamine vs. epinephrine, plus healthcare-associated-infection signals. In neonates, dopamine raises blood pressure more effectively than dobutamine (OR 3.06), though long-term neurodevelopmental benefit is unproven (HIP trial) and D2-receptor agonism suppresses prolactin, growth hormone, and TSH — associated with lower height/weight at 2 years. — Individualise titration by clinical and echocardiographic perfusion; avoid prolonged infusion. — Specific neonatal/paediatric µg/kg/min range is not printed in the authored text or box — titrate to perfusion endpoints rather than a fixed rate. — Hypotension in Preterm Infants trial — A randomised trial of dopamine versus placebo for hypotension in extremely preterm infants, used here as the primary evidence on long-term neurodevelopmental outcomes."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "monitoring",
+      "nodeLabel": "If dopamine is used: continuous ECG • invasive arterial pressure",
+      "text": "If dopamine is used: continuous ECG • invasive arterial pressure — Perfusion (CRT, mottling, urine output, lactate) • inspect infusion site • secure / central line for prolonged or high-dose infusion — Whenever any of the four pathways results in dopamine administration, institute continuous rhythm and invasive arterial blood-pressure monitoring, track tissue-perfusion markers (capillary refill time, skin mottling, mental status, urine output, lactate), inspect peripheral IV sites frequently, and transition to a central venous catheter for prolonged or high-dose therapy. — Inter-patient plasma levels overlap across dose bands, so clinical end-points must guide titration; dopamine is a potent vesicant capable of causing ischaemic skin necrosis upon extravasation and frequently causes tachyarrhythmias. — Peripheral IV — acceptable initially only via a large, proximal vein with frequent inspection — Central line — required for prolonged or high-dose infusion — Markedly reduce the starting dose if the patient is on MAO inhibitors. — Never co-infuse with alkaline solutions such as sodium bicarbonate."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "safety-decision",
+      "nodeLabel": "Tachyarrhythmia, extravasation, or MAP not reached at moderate dose?",
+      "text": "Tachyarrhythmia, extravasation, or MAP not reached at moderate dose? — Ongoing bedside reassessment asking whether the patient has developed marked sinus tachycardia or a new atrial/ventricular arrhythmia, suffered IV extravasation, or failed to achieve target perfusion pressure at moderate dopamine infusion rates. — Escalating dopamine in the face of an inadequate α1 pressor response compounds β1-driven arrhythmia and myocardial-ischaemia risk without reliably achieving MAP targets, while extravasation causes progressive local vasoconstrictive necrosis. — Target — MAP ≥ 65 mmHg (adult vasodilatory shock) — Tachycardia threshold (as authored) — HR > ~120 bpm, or any new arrhythmia — Moderate dose band — 3–10 µg/kg/min — mean arterial pressure — The average pressure driving organ perfusion across the cardiac cycle; a common resuscitation target (often ≥ 65 mmHg) in shock states."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "continue-wean",
+      "nodeLabel": "Continue lowest effective dose; wean gradually (avoid abrupt stop)",
+      "text": "Continue lowest effective dose; wean gradually (avoid abrupt stop) — If haemodynamic and perfusion goals are met without arrhythmia or extravasation, maintain the minimum effective infusion rate and taper gradually once stability allows. — Minimising dose and duration limits cumulative arrhythmia, pituitary suppression, and immunomodulatory hazards; because dopamine's plasma half-life is only a few minutes, abrupt cessation or line interruption precipitates rebound hypotension."
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "switch-agent",
+      "nodeLabel": "Switch agent: norepinephrine / epinephrine or pacing; phentolamine for extravasation",
+      "text": "Switch agent: norepinephrine / epinephrine or pacing; phentolamine for extravasation — Immediately transition off dopamine to norepinephrine, epinephrine, or cardiac pacing as clinically indicated; if extravasation occurred, stop the infusion, move to a different site, and infiltrate the affected area with phentolamine (topical nitroglycerin is also noted in the source text). — Norepinephrine and epinephrine provide stronger, less arrhythmogenic pressor/inotropic profiles depending on shock type; pacing definitively resolves refractory bradycardia; and α-adrenergic blockade with phentolamine reverses intense local vasoconstriction to prevent tissue necrosis. — Phentolamine — local infiltration per product labelling or institutional protocol"
+    },
+    {
+      "tool": "dopamine-shock-protocol",
+      "title": "Rational Use of Dopamine",
+      "url": "https://satbuhan.github.io/dopamine-shock-protocol/",
+      "type": "node",
+      "nodeId": "no-renal-dose",
+      "nodeLabel": "Do NOT use 'renal-dose' dopamine for renal protection or diuresis in AHF",
+      "text": "Do NOT use 'renal-dose' dopamine for renal protection or diuresis in AHF — Explicit prohibition against administering low-dose dopamine either to prevent/treat acute kidney injury (AKI) or to augment loop-diuretic decongestion in acute decompensated heart failure (AHF). This is a standing caveat, not one more step in the sequence above — it applies across the whole algorithm, which is why it floats free of the main flow. — Landmark trials and meta-analyses (ANZICS; the Friedrich 61-trial meta-analysis) proved low-dose dopamine produces only a transient day-1 urine-output rise with zero benefit on creatinine, renal replacement therapy, or mortality, while Doppler data show it worsens renal vascular resistance in established AKI (especially age > 55 years). Similarly, ROSE-AHF and DAD-HF II showed no benefit on 72-hour diuresis, cystatin C, dyspnoea, mortality, or rehospitalisation in AHF. — 'Low-dose' / 'renal-dose' dopamine (as authored) — 1–3 µg/kg/min — AHF trial doses tested — 2–5 µg/kg/min — acute kidney injury — An abrupt decline in kidney function, historically (and incorrectly) believed to be preventable with low-dose 'renal-dose' dopamine. — acute (decompensated) heart failure — An episode of worsening heart-failure signs and symptoms requiring urgent therapy, distinct from the cardiogenic-shock phenotype addressed elsewhere in this algorithm."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "tool",
+      "nodeId": null,
+      "nodeLabel": null,
+      "text": "Epinephrine versus Vasopressin Adult Cardiac Arrest"
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "entry",
+      "nodeLabel": "ADULT CARDIAC ARREST",
+      "text": "ADULT CARDIAC ARREST — High-quality CPR • defibrillation if VF/pVT • IV/IO access — Entry point for any adult patient in cardiac arrest, before vasopressor choice becomes relevant: continue high-quality chest compressions, defibrillate without delay for a shockable rhythm (ventricular fibrillation or pulseless ventricular tachycardia), and obtain intravenous or intraosseous access. — Vasopressor choice only becomes relevant once basic life support is already under way. Chest-compression quality and early defibrillation remain the interventions with the strongest evidence for outcome and are assumed as a precondition for this algorithm, which addresses drug therapy specifically — the question this review set out to answer."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "epi-action",
+      "nodeLabel": "EPINEPHRINE 1 mg IV/IO every 3–5 min",
+      "text": "EPINEPHRINE 1 mg IV/IO every 3–5 min — Non-shockable rhythm: as soon as access is obtained\nShockable rhythm: after initial unsuccessful defibrillation\n(timing per current ERC/AHA guidance) — Give epinephrine 1 mg intravenously or intraosseously every 3 to 5 minutes: as soon as vascular access is obtained for a non-shockable rhythm (asystole or pulseless electrical activity), or after the first unsuccessful defibrillation attempt for a shockable rhythm (ventricular fibrillation or pulseless ventricular tachycardia) — exact timing follows current ERC/AHA guidance. — Epinephrine's α-adrenergic vasoconstriction raises aortic diastolic pressure and, in turn, coronary and cerebral perfusion pressure — the key determinants of return of spontaneous circulation. The placebo-controlled PARAMEDIC2 trial confirmed that epinephrine increases ROSC and 30-day survival, without a significant gain in survival with favourable neurological outcome; current ERC and AHA guidelines continue to recommend it as the vasopressor of choice in adult cardiac arrest. — Epinephrine — 1 mg IV/IO, repeated every 3–5 min — return of spontaneous circulation — Restoration of a palpable pulse and measurable blood pressure during or after resuscitation, without ongoing chest compressions. — European Resuscitation Council — One of the two guideline bodies (with the AHA) whose periodically updated recommendations set vasopressor practice; cited here by its 2021 and 2025 adult advanced life support guidelines. — American Heart Association — The other of the two major guideline bodies whose periodic Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care this review draws on. — The UK placebo-controlled RCT of epinephrine in out-of-hospital cardiac arrest, which found increased ROSC and 30-day survival but no significant gain in survival with favourable neurological outcome."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "setting-decision",
+      "nodeLabel": "Setting of the arrest?",
+      "text": "Setting of the arrest? — Whether the arrest occurs out of hospital (OHCA) or in hospital (IHCA) is the first branch point, because the evidence for adding vasopressin diverges sharply by setting. — This review found a setting-dependent pattern: no benefit from vasopressin in any out-of-hospital comparison, versus a consistent increase in return of spontaneous circulation — though an uncertain effect on survival — when vasopressin plus a corticosteroid is added to epinephrine in in-hospital arrest. Setting is therefore the decision point an algorithm for this question has to make first. — out-of-hospital cardiac arrest — Cardiac arrest occurring outside a hospital, typically managed first by emergency medical services. — in-hospital cardiac arrest — Cardiac arrest occurring in a patient already admitted to hospital, usually witnessed and monitored, with a different epidemiological profile (older patients, more non-shockable rhythms) than OHCA."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "ohca",
+      "nodeLabel": "OUT-OF-HOSPITAL ARREST",
+      "text": "OUT-OF-HOSPITAL ARREST — Continue epinephrine alone. Do NOT add vasopressin: no benefit in ROSC, survival or neurological outcome (moderate certainty). If epinephrine is unavailable, vasopressin 40 IU IV/IO is an acceptable substitute. — In out-of-hospital cardiac arrest, continue epinephrine alone and do not add vasopressin: it does not improve return of spontaneous circulation, survival, or neurological outcome when added to epinephrine (moderate-certainty evidence). If epinephrine is temporarily unavailable, vasopressin 40 IU IV/IO is a reasonable substitute for initial vasopressor therapy. — The largest and lowest-risk-of-bias trial in this review (2,894 OHCA patients, Gueugniaud et al.) found no difference between epinephrine-plus-vasopressin and epinephrine-plus-placebo on any endpoint — ROSC, survival to discharge, 1-year survival, or neurological recovery — and the point estimates for long-term outcomes numerically favoured epinephrine alone. Smaller trials with invasive arterial monitoring found no meaningful increase in diastolic pressure when vasopressin was added. Two substitution trials (Mukoyama et al.; Ong et al.) showed vasopressin alone was not inferior to epinephrine alone for short-term efficacy, supporting its use as a substitute when epinephrine is unavailable; the Cochrane review and the ILCOR-commissioned review reached the same overall conclusion. — Vasopressin (substitute, only if epinephrine unavailable) — 40 IU IV/IO, single dose — out-of-hospital cardiac arrest — Cardiac arrest occurring outside a hospital, typically managed first by emergency medical services. — return of spontaneous circulation — Restoration of a palpable pulse and measurable blood pressure during or after resuscitation, without ongoing chest compressions."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "ihca",
+      "nodeLabel": "IN-HOSPITAL ARREST",
+      "text": "IN-HOSPITAL ARREST — Epinephrine remains standard. Vasopressin 20 IU + methylprednisolone 40 mg after the first epinephrine dose may be considered ONLY within a research protocol or local policy: ↑ ROSC (moderate), survival benefit uncertain (low). — In in-hospital cardiac arrest, epinephrine remains the standard vasopressor. Adding vasopressin 20 IU plus methylprednisolone 40 mg after the first epinephrine dose may be considered only within a research protocol or local policy: it increases ROSC with moderate certainty, but its effect on survival is uncertain (low certainty). — Two Greek trials combining vasopressin, methylprednisolone and post-resuscitation hydrocortisone found higher ROSC and survival to discharge versus epinephrine plus placebo. The larger, pragmatic, ten-hospital Danish VAM-IHCA trial — testing only the intra-arrest drugs, without the post-resuscitation hydrocortisone component — confirmed the ROSC increase but found no difference in 30-day or 1-year survival or neurological outcome. An individual-patient-data meta-analysis of the three IHCA trials reproduced the same pattern: improved ROSC, uncertain survival and neurological benefit. Given this inconsistency, routine adoption outside a research protocol or explicit local policy is not supported. — Vasopressin — 20 IU per CPR cycle, up to 4 doses, after the first epinephrine dose — Methylprednisolone — 40 mg, given with the first vasopressin dose — Survival and neurological benefit are not established — only ROSC, and only with moderate certainty. — The post-resuscitation hydrocortisone component used in the trials that also showed a survival signal is a separate, post-ROSC step (see the POST-CARDIAC ARREST CARE box) — it is not part of this intra-arrest dose. — in-hospital cardiac arrest — Cardiac arrest occurring in a patient already admitted to hospital, usually witnessed and monitored, with a different epidemiological profile (older patients, more non-shockable rhythms) than OHCA. — return of spontaneous circulation — Restoration of a palpable pulse and measurable blood pressure during or after resuscitation, without ongoing chest compressions. — The Danish, ten-hospital randomised trial of vasopressin plus methylprednisolone versus placebo (both with epinephrine) in in-hospital cardiac arrest — the largest and lowest-risk-of-bias trial of the in-hospital vasopressin-steroid strategy in this review."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "rosc-decision",
+      "nodeLabel": "ROSC achieved?",
+      "text": "ROSC achieved? — Whether return of spontaneous circulation has been achieved determines whether the patient moves to post-arrest care or advanced life support continues. — ROSC is the pivot between intra-arrest drug therapy, addressed by every box above, and post-arrest management, addressed below — the Core Outcome Set for Cardiac Arrest (COSCA) places ROSC among the outcomes effectiveness trials should report consistently, which is why this review also used it to align outcome reporting across the included trials. — return of spontaneous circulation — Restoration of a palpable pulse and measurable blood pressure during or after resuscitation, without ongoing chest compressions."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "post-arrest",
+      "nodeLabel": "YES → POST-CARDIAC ARREST CARE",
+      "text": "YES → POST-CARDIAC ARREST CARE — Target MAP, oxygenation, ventilation; temperature control; PCI if indicated. If VSE protocol used and shock persists: stress-dose hydrocortisone per protocol (low certainty). — After ROSC, deliver standard post-cardiac-arrest care: a target mean arterial pressure, controlled oxygenation and ventilation, temperature control, and percutaneous coronary intervention where indicated. If the vasopressin–steroid–epinephrine protocol was used during the arrest and post-resuscitation shock persists, stress-dose hydrocortisone may be given per protocol, though the evidence for this specific step is low-certainty. — The Greek VSE trials included a post-resuscitation stress-dose-hydrocortisone component and, in a pooled re-analysis, reported lower risk of death from post-resuscitation septic shock among patients exposed to stress-dose steroids. The Danish VAM-IHCA trial, which omitted this post-arrest step, showed a ROSC benefit without a matching survival benefit — a difference the original investigators have argued may be explained by the missing hydrocortisone component, though this remains an unproven, retrospective explanation rather than a tested comparison. — Stress-dose hydrocortisone (only if VSE used intra-arrest and shock persists) — per local post-resuscitation protocol — in-hospital cardiac arrest — Cardiac arrest occurring in a patient already admitted to hospital, usually witnessed and monitored, with a different epidemiological profile (older patients, more non-shockable rhythms) than OHCA. — return of spontaneous circulation — Restoration of a palpable pulse and measurable blood pressure during or after resuscitation, without ongoing chest compressions. — vasopressin–steroids–epinephrine — The combined intra-arrest regimen — vasopressin plus a corticosteroid (methylprednisolone) added to standard epinephrine — tested in the in-hospital-arrest trials this review covers. — The Danish, ten-hospital randomised trial of vasopressin plus methylprednisolone versus placebo (both with epinephrine) in in-hospital cardiac arrest — the largest and lowest-risk-of-bias trial of the in-hospital vasopressin-steroid strategy in this review."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "continue-als",
+      "nodeLabel": "NO → CONTINUE ALS",
+      "text": "NO → CONTINUE ALS — Repeat epinephrine every 3–5 min. Treat reversible causes (4 Hs, 4 Ts). Consider ECPR in selected patients or termination of resuscitation per local criteria. — If ROSC is not achieved, continue advanced life support: repeat epinephrine every 3 to 5 minutes, actively search for and treat reversible causes (the 4 Hs and 4 Ts), and consider extracorporeal CPR in selected patients, or termination of resuscitation according to local criteria. — This is the cyclical core of advanced life support: epinephrine redosing continues every cycle until ROSC is achieved, a reversible cause is corrected, or resuscitation is terminated. This review did not find that adding vasopressin to this cycle changes that core recommendation outside an in-hospital research protocol — current ERC and AHA guidelines continue to recommend epinephrine alone as the routine vasopressor. — return of spontaneous circulation — Restoration of a palpable pulse and measurable blood pressure during or after resuscitation, without ongoing chest compressions. — European Resuscitation Council — One of the two guideline bodies (with the AHA) whose periodically updated recommendations set vasopressor practice; cited here by its 2021 and 2025 adult advanced life support guidelines. — American Heart Association — The other of the two major guideline bodies whose periodic Guidelines for Cardiopulmonary Resuscitation and Emergency Cardiovascular Care this review draws on."
+    },
+    {
+      "tool": "epinephrine-vasopressin-protocol",
+      "title": "Epinephrine versus Vasopressin",
+      "url": "https://satbuhan.github.io/epinephrine-vasopressin-protocol/",
+      "type": "node",
+      "nodeId": "footer-note",
+      "nodeLabel": "Evidence base: 11 studies, 2006–2026 (10 RCTs and 1 non-randomised study; ~5,600 patients)",
+      "text": "Evidence base: 11 studies, 2006–2026 (10 RCTs and 1 non-randomised study; ~5,600 patients) — Routine vasopressin is not recommended by current ERC/AHA guidelines. Certainty ratings by GRADE. — This algorithm is based on a systematic review of 11 comparative studies published between 2006 and 2026 (10 randomised controlled trials and 1 prospective non-randomised study, approximately 5,600 patients in total) comparing vasopressin with epinephrine in adult cardiac arrest; the GRADE approach was used to rate the certainty of evidence for each comparison and outcome. — Stated as a standing caveat beneath the algorithm, this note anchors every box above to its evidence base and certainty rating, and flags explicitly that current international resuscitation guidelines do not support routine vasopressin use in cardiac arrest, whether alone or combined with corticosteroids. — Grading of Recommendations Assessment, Development and Evaluation — the framework used to rate the certainty of evidence (high/moderate/low/very low) behind each outcome in this review."
     }
   ]
 }
